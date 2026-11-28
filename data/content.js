@@ -2,6 +2,24 @@
 // Put newest posts first. Use an image/video path inside assets/ or memes/, or leave it blank.
 export const posts = [
   {
+    id: "p456865446",
+    profileId: "pacificus-ataraxia",
+    text: `is velvetvemon is available to talk to rn?`,
+    date: "",
+    image: "memes/",
+    video: "",
+    likes: 0,
+    reactions: { "cri.webp": 1, },
+    settings: { visibleComments: 0, commentsEnabled: true, reactionsEnabled: true },
+    comments: [
+      { profileId: "tades", text: "HOLY SHIT. that fucking part where you nearly died form  being out of the map. Holy shit dude", image: "", likes: 548, reactions: { "soopmoji.webp": 230985 } },
+      { profileId: "flipmoo", text: "I bet that nigga was sweating his ASSCHEEKS fighting the guy wtf", image: "", likes: 0, reactions: {} },
+      { profileId: "geekbar", text: "HE PROB WAS THOUGH?  HOLY FUCK", image: "", likes: 0, reactions: {} },
+      { profileId: "pezpez", text: "I owe this men 80$.....", image: "memes/8d7333cefb4a4579bba6465189bb55cd~tplv-f2jg4exsff-full.webp", likes: 0, reactions: {} },
+      { profileId: "tades", text: "LOLLLLL", image: "", likes: 321, reactions: {} }
+    ]
+  },
+  {
     id: "p6345454",
     profileId: "kuya",
     text: `IM NOT GONNA LIEE?.
