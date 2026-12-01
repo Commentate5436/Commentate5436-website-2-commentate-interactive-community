@@ -2,6 +2,25 @@
 // Put newest posts first. Use an image/video path inside assets/ or memes/, or leave it blank.
 export const posts = [
   {
+    id: "p-hazel-christmas-club",
+    profileId: "hazelshoneyroom",
+    text: "We're runing a club tonight at christmas eve and christmas.\nWe'll do all sorts of activites We hope you join us Pookies<3",
+    date: "2026-12-24T00:00:00.000Z",
+    image: "",
+    video: "",
+    likes: 9800000000,
+    reactions: { "yesmommy.webp": 5000000000 },
+    settings: { visibleComments: 20, commentsEnabled: true, reactionsEnabled: true },
+    comments: [
+      { id: "hazel-christmas-c1", profileId: "kuya", text: "YA'LL CANT BE THIS? DOWNBAD", image: "", likes: 980000000, reactions: {} },
+      { id: "hazel-christmas-c2", profileId: "tades", text: "HELLLL YYUHHHHH!", image: "", likes: 870000000, reactions: {} },
+      { id: "hazel-christmas-c3", profileId: "tozi", text: "FUCK YAHHH", image: "", likes: 760000000, reactions: {} },
+      { id: "hazel-christmas-c4", profileId: "geekbar", text: "YES YES YES YES", image: "", likes: 650000000, reactions: {} },
+      { id: "hazel-christmas-c5", profileId: "kuya", text: "", image: "memes/Itscooked..jpeg", likes: 540000000, reactions: {} },
+      { id: "hazel-christmas-c6", profileId: "vamper", text: "", image: "memes/Itscooked..jpeg", likes: 430000000, reactions: {} }
+    ]
+  },
+  {
     id: "p456865446",
     profileId: "pacificus-ataraxia",
     text: `is velvetvemon is available to talk to rn?`,

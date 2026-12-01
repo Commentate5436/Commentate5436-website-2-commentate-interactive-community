@@ -66,5 +66,16 @@ export default [
     following: 8986,
     likes: 10000000,
     reactions: [{image: "fuggie.webp", count: 50000000000000}]
+  },
+  {
+    id: "anchor",
+    name: "Anchor",
+    background: "assets/Anchor_banner.gif",
+    avatar: "assets/Anchor_pfp.png",
+    verified: true,
+    members: 9100000000,
+    following: 9100000000,
+    likes: 0,
+    reactions: [{label: "🔥", count: 2500000000}]
   }
 ];
