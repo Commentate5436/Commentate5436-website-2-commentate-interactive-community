@@ -73,8 +73,8 @@ export default [
     background: "assets/Anchor_banner.gif",
     avatar: "assets/Anchor_pfp.png",
     verified: true,
-    members: 9100000000,
-    following: 9100000000,
+    members: 8200000 ,
+    following: 350943,
     likes: 0,
     reactions: [{label: "🔥", count: 2500000000}]
   }
