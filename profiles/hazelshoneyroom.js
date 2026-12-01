@@ -19,5 +19,5 @@ export default {
   maxComments: 10,
   followers: 162300000,
   following: 5,
-  usernameEffect: { enabled: false, colors: ["#ff3158", "#101116", "#ffffff"] }
+  usernameEffect: { enabled: true, colors: ["#f07dff", "#101116", "#ffffff"] }
 };
