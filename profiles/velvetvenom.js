@@ -12,7 +12,7 @@ export default {
   artist: false,
   musicName: "",
   canPost: true,
-  canEditOwn: false,
+  canEditOwn: true,
   maxPosts: 10,
   maxComments: 10,
   followers: 1349000,
