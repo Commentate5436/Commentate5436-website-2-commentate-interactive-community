@@ -92,8 +92,9 @@ body:after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;back
 .club-reaction-stat,.club-no-reactions{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #34313c;border-radius:9px;background:#1a1921;color:#d9d3dd;font-size:11px}
 .club-reaction-stat img{width:25px;height:25px;object-fit:contain;border-radius:0}
 .club-reaction-stat b{margin-left:5px;color:#91cfff}
-.username-effect{display:inline-block;color:transparent;background-image:linear-gradient(90deg,var(--username-shades));background-size:200% 100%;background-clip:text;-webkit-background-clip:text;animation:username-shades-left 4s linear infinite}
-@keyframes username-shades-left{to{background-position:-200% center}}
+.username-effect{display:inline-block;color:transparent;background-image:linear-gradient(90deg,var(--username-shades));background-size:220% 100%;background-clip:text;-webkit-background-clip:text;animation:username-shades-left 2.8s ease-in-out infinite alternate,username-glow 2.8s ease-in-out infinite alternate}
+@keyframes username-shades-left{to{background-position:100% center}}
+@keyframes username-glow{from{filter:drop-shadow(0 0 2px #ffffff44) drop-shadow(0 0 4px #ff5a9e33)}to{filter:drop-shadow(0 0 3px #ffffff99) drop-shadow(0 0 8px #ff5a9eaa)}}
 .react-picker-trigger{display:inline-flex;align-items:center;gap:4px}
 .react-picker-trigger:first-letter{font-size:16px;line-height:10px}
 .react{display:inline-flex;align-items:center;gap:5px;min-height:29px;padding:3px 7px}
@@ -131,12 +132,12 @@ body:after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;back
 
 .image-viewer-trigger{display:block;max-width:100%;padding:0;border:0;border-radius:10px;overflow:hidden;background:#08080b;line-height:0;cursor:zoom-in}
 .image-viewer-trigger:focus-visible{outline:2px solid #ff3158;outline-offset:3px}
-.post-image-trigger{width:100%;margin:12px 0}
-.post-image-trigger .post-media{display:block;width:100%;height:auto;max-height:min(480px,65vh);object-fit:contain;border:0;border-radius:0;background:#08080b}
-.comment-image-trigger{width:fit-content;margin:9px 0 0}
-.comment-image{display:block;width:auto;height:auto;max-width:min(100%,360px);max-height:min(240px,45vh);object-fit:contain;border:1px solid #35252e;border-radius:8px;background:#08080b}
+.post-image-trigger{display:flex;width:100%;min-height:0;margin:12px 0;align-items:center;justify-content:center;background:transparent}
+.post-image-trigger .post-media{display:block;width:auto;height:auto;max-width:100%;max-height:min(480px,65vh);object-fit:contain;border:0;border-radius:0;background:transparent}
+.comment-image-trigger{display:flex;width:fit-content;max-width:100%;margin:9px 0 0;align-items:center;justify-content:center;background:transparent}
+.comment-image{display:block;width:auto;height:auto;max-width:min(100%,360px);max-height:min(240px,45vh);object-fit:contain;border:0;border-radius:8px;background:transparent}
 .image-viewer-backdrop{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:max(54px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:#050507ed;backdrop-filter:blur(10px)}
-.image-viewer-full{display:block;max-width:100%;max-height:100%;object-fit:contain;border:1px solid #3b3035;border-radius:8px;background:#09090c;box-shadow:0 18px 70px #000b}
+.image-viewer-full{display:block;width:auto;height:auto;max-width:calc(100vw - 32px);max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);object-fit:contain;border:1px solid #3b3035;border-radius:8px;background:transparent;box-shadow:0 18px 70px #000b}
 .image-viewer-close{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:1;display:grid;place-items:center;width:40px;height:40px;border:1px solid #4a3038;border-radius:50%;background:#151114;color:#fff;font-size:26px;line-height:1;transition:background .15s,border-color .15s}
 .image-viewer-close:hover,.image-viewer-close:focus-visible{outline:none;border-color:#ff3158;background:#35121b}
 
@@ -155,14 +156,29 @@ body:after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;back
 .video-tool:hover,.video-tool:focus-visible{outline:none;border-color:#ff3158;background:#32131c;color:#fff;box-shadow:0 0 9px #ff315844}
 .video-speed-label{color:#bdb2b7}
 .video-speed{border-color:#473039;background:#171114;color:#f0e9ec}
+.post-video-player{display:flex;flex-direction:column;align-items:center;border-color:#34242a;background:#09090c;box-shadow:0 10px 24px #0005}
+.post-video-player .post-media{width:auto;height:auto;max-width:100%;max-height:min(480px,65vh);margin:0 auto;object-fit:contain;background:transparent}
+.post-video-player .video-controls{align-self:stretch}
+.modal.profile-card--moonydays,.modal.profile-card--festive-bat{position:relative;isolation:isolate;overflow:hidden;background:#07070b}
+.modal.profile-card--moonydays{border-color:#7136a7;box-shadow:0 0 0 1px #27103f,0 0 28px #8d36d877,inset 0 0 36px #160a26}
+.modal.profile-card--festive-bat{border-color:#b647bb;box-shadow:0 0 0 1px #3a2052,0 0 28px #f25dbd66,inset 0 0 36px #101a36}
+.modal.profile-card--moonydays::before,.modal.profile-card--festive-bat::before{position:absolute;inset:0;z-index:0;content:"";pointer-events:none;background-position:center;background-repeat:no-repeat;background-size:cover;opacity:.38;mix-blend-mode:screen}
+.modal.profile-card--moonydays::before{background-image:radial-gradient(circle at 13% 22%,#fff 0 1px,transparent 1.8px),radial-gradient(circle at 82% 18%,#d7b4ff 0 1px,transparent 2px),radial-gradient(circle at 63% 62%,#fff 0 1px,transparent 2px),radial-gradient(circle at 31% 79%,#b878ff 0 1px,transparent 2px),linear-gradient(135deg,#090511cc,#16052bcc 48%,#07070b),url("Badges/MoonyLights.png");background-size:auto,auto,auto,auto,cover,145px auto;background-position:center,center,center,center,center,right 20px center}
+.modal.profile-card--festive-bat::before{background-image:radial-gradient(circle at 12% 21%,#fff 0 1px,transparent 1.8px),radial-gradient(circle at 83% 19%,#9feaff 0 1px,transparent 2px),radial-gradient(circle at 67% 73%,#fff 0 1px,transparent 2px),radial-gradient(circle at 28% 78%,#ff91e3 0 1px,transparent 2px),linear-gradient(135deg,#100714dd,#0a1427dd 58%,#07070b),url("Badges/FeestiveBatHood.png");background-size:auto,auto,auto,auto,cover,172px auto;background-position:center,center,center,center,center,right 12px center}
+.modal.profile-card--moonydays::after,.modal.profile-card--festive-bat::after{position:absolute;inset:-1px;z-index:2;padding:2px;border-radius:inherit;content:"";pointer-events:none;animation:profile-frame-spin 4s linear infinite;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.modal.profile-card--moonydays::after{background:conic-gradient(from 0deg,#100719,#be78ff,#25113c,#713cff,#09070d,#e2baff,#100719)}
+.modal.profile-card--festive-bat::after{background:conic-gradient(from 0deg,#16091b,#ff75d5,#1d274f,#59d8ff,#120a1a,#f3a5ff,#16091b)}
+.modal.profile-card--moonydays>* ,.modal.profile-card--festive-bat>*{position:relative;z-index:1}
+@keyframes profile-frame-spin{to{transform:rotate(1turn)}}
 @media(max-width:700px){
  .post-image-trigger .post-media{max-height:min(380px,58vh)}
  .comment-image{max-height:min(190px,38vh)}
  .image-viewer-backdrop{padding:54px 10px max(12px,env(safe-area-inset-bottom))}
+ .image-viewer-full{max-width:calc(100vw - 20px);max-height:calc(100vh - 78px);max-height:calc(100dvh - 78px)}
  .image-viewer-full{border-radius:5px}
  .video-controls{gap:7px;padding:9px}
  .video-progress{flex:1 1 100%;order:10;min-width:100%;height:22px}
  .video-time{flex:1;text-align:right}
  .video-tool,.video-play-toggle{min-height:34px}
 }
-@media(prefers-reduced-motion:reduce){.video-controls,.video-play-toggle,.image-viewer-close{transition:none}}
+@media(prefers-reduced-motion:reduce){.video-controls,.video-play-toggle,.image-viewer-close{transition:none}.username-effect,.modal.profile-card--moonydays::after,.modal.profile-card--festive-bat::after{animation:none}}

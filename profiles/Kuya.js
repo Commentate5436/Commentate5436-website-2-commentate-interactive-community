@@ -23,5 +23,6 @@ export default {
   maxPosts: 10,
   maxComments: 10,
   followers: 7890,
+  profileCardEffects: { moonydays: false, festiveBatHood: false },
   usernameEffect: { enabled: true, colors: ["#b90000", "#101116", "#ffffff"] }
 };

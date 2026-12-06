@@ -22,6 +22,7 @@ export default {
   canEditOwn: false,
   maxPosts: 10,
   maxComments: 10,
-  followers: 0,
-  usernameEffect: { enabled: false, colors: ["#ff3158", "#101116", "#ffffff"] }
+  followers: 956898,
+  profileCardEffects: { moonydays: false, festiveBatHood: false },
+  usernameEffect: { enabled: true, colors: ["#b260ff", "#101116", "#ffffff"] }
 };
