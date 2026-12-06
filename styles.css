@@ -159,16 +159,29 @@ body:after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;back
 .post-video-player{display:flex;flex-direction:column;align-items:center;border-color:#34242a;background:#09090c;box-shadow:0 10px 24px #0005}
 .post-video-player .post-media{width:auto;height:auto;max-width:100%;max-height:min(480px,65vh);margin:0 auto;object-fit:contain;background:transparent}
 .post-video-player .video-controls{align-self:stretch}
-.modal.profile-card--moonydays,.modal.profile-card--festive-bat{position:relative;isolation:isolate;overflow:hidden;background:#07070b}
-.modal.profile-card--moonydays{border-color:#7136a7;box-shadow:0 0 0 1px #27103f,0 0 28px #8d36d877,inset 0 0 36px #160a26}
-.modal.profile-card--festive-bat{border-color:#b647bb;box-shadow:0 0 0 1px #3a2052,0 0 28px #f25dbd66,inset 0 0 36px #101a36}
-.modal.profile-card--moonydays::before,.modal.profile-card--festive-bat::before{position:absolute;inset:0;z-index:0;content:"";pointer-events:none;background-position:center;background-repeat:no-repeat;background-size:cover;opacity:.38;mix-blend-mode:screen}
-.modal.profile-card--moonydays::before{background-image:radial-gradient(circle at 13% 22%,#fff 0 1px,transparent 1.8px),radial-gradient(circle at 82% 18%,#d7b4ff 0 1px,transparent 2px),radial-gradient(circle at 63% 62%,#fff 0 1px,transparent 2px),radial-gradient(circle at 31% 79%,#b878ff 0 1px,transparent 2px),linear-gradient(135deg,#090511cc,#16052bcc 48%,#07070b),url("Badges/MoonyLights.png");background-size:auto,auto,auto,auto,cover,145px auto;background-position:center,center,center,center,center,right 20px center}
-.modal.profile-card--festive-bat::before{background-image:radial-gradient(circle at 12% 21%,#fff 0 1px,transparent 1.8px),radial-gradient(circle at 83% 19%,#9feaff 0 1px,transparent 2px),radial-gradient(circle at 67% 73%,#fff 0 1px,transparent 2px),radial-gradient(circle at 28% 78%,#ff91e3 0 1px,transparent 2px),linear-gradient(135deg,#100714dd,#0a1427dd 58%,#07070b),url("Badges/FeestiveBatHood.png");background-size:auto,auto,auto,auto,cover,172px auto;background-position:center,center,center,center,center,right 12px center}
-.modal.profile-card--moonydays::after,.modal.profile-card--festive-bat::after{position:absolute;inset:-1px;z-index:2;padding:2px;border-radius:inherit;content:"";pointer-events:none;animation:profile-frame-spin 4s linear infinite;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-.modal.profile-card--moonydays::after{background:conic-gradient(from 0deg,#100719,#be78ff,#25113c,#713cff,#09070d,#e2baff,#100719)}
-.modal.profile-card--festive-bat::after{background:conic-gradient(from 0deg,#16091b,#ff75d5,#1d274f,#59d8ff,#120a1a,#f3a5ff,#16091b)}
+.profile-badges{display:inline-flex;align-items:center;flex-wrap:wrap;gap:5px;margin-left:5px;vertical-align:middle}
+.profile-badges .badge{margin:0}
+.verified-badge{display:block;width:15px;height:15px;flex:0 0 auto;object-fit:contain}
+.profile-theme-badge{display:inline-flex;align-items:center;gap:4px;min-height:23px;padding:2px 7px 2px 3px;border:1px solid;border-radius:999px;font:8px 'DM Mono',monospace;line-height:1;color:#fff;white-space:nowrap;vertical-align:middle}
+.profile-theme-badge img{display:block;width:18px;height:18px;flex:0 0 auto;object-fit:contain}
+.profile-theme-badge--moonydays{border-color:#7546a1;background:#1a1025;color:#e5c7ff}
+.profile-theme-badge--festive-bat{border-color:#75549d;background:#171426;color:#f1d8ff}
+.modal.profile-card--moonydays,.modal.profile-card--festive-bat{position:relative;isolation:isolate;overflow:hidden;background:#08070b}
+.modal.profile-card--moonydays{border-color:#5d3983;box-shadow:0 12px 40px #0008,0 0 18px #8e55bd3b,inset 0 0 24px #25133466}
+.modal.profile-card--festive-bat{border-color:#554474;box-shadow:0 12px 40px #0008,0 0 18px #e158ca33,inset 0 0 24px #17254877}
+.modal.profile-card--moonydays::before,.modal.profile-card--festive-bat::before{position:absolute;inset:0;z-index:0;content:"";pointer-events:none;opacity:.65}
+.modal.profile-card--moonydays::before{background:radial-gradient(circle at 12% 16%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 34% 72%,#d9b8ff 0 1px,transparent 1.8px),radial-gradient(circle at 76% 32%,#fff 0 1px,transparent 1.8px),radial-gradient(circle at 90% 82%,#bd8be8 0 1px,transparent 1.8px),linear-gradient(145deg,#120b1d,#08070b 58%)}
+.modal.profile-card--festive-bat::before{background:radial-gradient(circle at 12% 16%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 34% 72%,#ff9bdf 0 1px,transparent 1.8px),radial-gradient(circle at 76% 32%,#a7eaff 0 1px,transparent 1.8px),radial-gradient(circle at 90% 82%,#fff 0 1px,transparent 1.8px),linear-gradient(145deg,#17101d,#090b13 60%)}
+.modal.profile-card--moonydays::after,.modal.profile-card--festive-bat::after{position:absolute;inset:-1px;z-index:2;padding:1px;border-radius:inherit;content:"";pointer-events:none;animation:profile-frame-spin 5s linear infinite;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.modal.profile-card--moonydays::after{background:conic-gradient(from 0deg,#160b22,#b77bed,#2c1742,#7146ab,#100a18,#d9bcff,#160b22)}
+.modal.profile-card--festive-bat::after{background:conic-gradient(from 0deg,#160d22,#ff78d1,#252044,#67ceff,#111124,#edb5ff,#160d22)}
 .modal.profile-card--moonydays>* ,.modal.profile-card--festive-bat>*{position:relative;z-index:1}
+.profile-hero--moonydays,.profile-hero--festive-bat{position:relative;display:flex;align-items:center;gap:12px;min-height:112px;padding:14px;border:1px solid #34253e;border-radius:10px;overflow:hidden;background:#0c0911}
+.profile-hero--moonydays{border-color:#493361;background:linear-gradient(110deg,#110c1a,#0a090e 72%)}
+.profile-hero--festive-bat{border-color:#383450;background:linear-gradient(110deg,#140d18,#0b1019 72%)}
+.profile-hero--moonydays>div,.profile-hero--festive-bat>div{position:relative;z-index:1;min-width:0;max-width:calc(100% - 90px)}
+.profile-card-theme-art{position:absolute;top:50%;right:14px;z-index:0;width:84px;height:84px;object-fit:contain;opacity:.92;transform:translateY(-50%);pointer-events:none;filter:drop-shadow(0 0 10px #aa74ff88)}
+.profile-card--festive-bat .profile-card-theme-art{width:112px;height:84px;filter:drop-shadow(0 0 9px #f071db77) drop-shadow(0 0 10px #58caff55)}
 @keyframes profile-frame-spin{to{transform:rotate(1turn)}}
 @media(max-width:700px){
  .post-image-trigger .post-media{max-height:min(380px,58vh)}

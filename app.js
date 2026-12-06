@@ -87,7 +87,16 @@ function usernameLabel(person,text){
 }
 const avatar = p => `<img class="avatar" src="${esc(p.avatar)}" alt="">`;
 const avatarLink = p => `<button class="profile-avatar-link" type="button" data-profile="${esc(p.id)}" aria-label="View ${esc(p.displayName)} profile">${avatar(p)}</button>`;
-const badge = p => p.badge || p.badgeImage || p.verified ? `<span class="badge">${p.badgeImage?`${esc(p.badgeImage)} `:""}${esc(p.badge||"")}${p.verified?' <img class="verified" src="assets/verified.png" alt="Verified" style="width:14px;height:14px;object-fit:contain;vertical-align:middle">':""}</span>` : "";
+const badge = p => {
+ const effects=p.profileCardEffects||{};
+ const badges=[];
+ const label=p.badge||p.badgeImage;
+ if(label)badges.push(`<span class="badge">${p.badgeImage?`${esc(p.badgeImage)} `:""}${esc(p.badge||"")}</span>`);
+ if(p.verified)badges.push('<img class="verified-badge" src="assets/verified.png" alt="Verified" title="Verified">');
+ if(effects.moonydays)badges.push('<span class="profile-theme-badge profile-theme-badge--moonydays"><img src="Badges/MoonyLights.png" alt=""><span>Moony Lights</span></span>');
+ if(effects.festiveBatHood)badges.push('<span class="profile-theme-badge profile-theme-badge--festive-bat"><img src="Badges/FeestiveBatHood.png" alt=""><span>Festive Bat Hood</span></span>');
+ return badges.length?`<span class="profile-badges">${badges.join("")}</span>`:"";
+};
 function timeAgo(d){let n=Math.max(0,Math.floor((Date.now()-new Date(d).getTime())/60000));return n<1?"just now":n<60?`${n}m ago`:n<1440?`${Math.floor(n/60)}h ago`:`${Math.floor(n/1440)}d ago`}
 function setupPostVideos(){
  $("#feed").querySelectorAll(".post-video-player").forEach(player=>{
@@ -448,7 +457,11 @@ function profileModal(id){
  let p=profile(id);
  const effects=p.profileCardEffects||{};
  const effectClass=effects.moonydays?"profile-card--moonydays":effects.festiveBatHood?"profile-card--festive-bat":"";
- modal(`<div class="profile-hero" ${p.profileBackground?`style="background-image:linear-gradient(#100d14bb,#100d14dd),url('${esc(p.profileBackground)}');background-size:cover;background-position:center;padding:14px;border-radius:12px"`:""}>${avatar(p)}<div><h2>${usernameLabel(p,p.displayName)}</h2><p>@${usernameLabel(p,p.username)} ${badge(p)}</p></div></div>`,`<p>${esc(p.bio)}</p><div class="profile-stats"><span><b>${formatCount(p.followers)}</b> FOLLOWERS</span>${p.following===undefined?"":`<span><b>${formatCount(p.following)}</b> FOLLOWING</span>`}<span><b>${posts.filter(x=>x.profileId===p.id).length}</b> POSTS</span><span><b>${p.artist?"ARTIST":"MEMBER"}</b></span></div><p>${p.artist?`♫ ${esc(p.musicName)}`:"Not listed as an artist."}</p><p>Profile ID: <code>${esc(p.id)}</code></p>`,`<div class="modal-actions"><button class="secondary-btn" id="copyProfile">COPY PROFILE ID</button><button class="primary-btn" id="closeProfile">CLOSE</button></div>`,effectClass);
+ const theme=effects.moonydays?{name:"moonydays",image:"Badges/MoonyLights.png"}:effects.festiveBatHood?{name:"festive-bat",image:"Badges/FeestiveBatHood.png"}:null;
+ const heroClass=theme?`profile-hero profile-hero--${theme.name}`:"profile-hero";
+ const heroStyle=p.profileBackground&&!theme?`style="background-image:linear-gradient(#100d14bb,#100d14dd),url('${esc(p.profileBackground)}');background-size:cover;background-position:center;padding:14px;border-radius:12px"`:"";
+ const themeArt=theme?`<img class="profile-card-theme-art" src="${theme.image}" alt="">`:"";
+ modal(`<div class="${heroClass}" ${heroStyle}>${themeArt}${avatar(p)}<div><h2>${usernameLabel(p,p.displayName)}</h2><p>@${usernameLabel(p,p.username)} ${badge(p)}</p></div></div>`,`<p>${esc(p.bio)}</p><div class="profile-stats"><span><b>${formatCount(p.followers)}</b> FOLLOWERS</span>${p.following===undefined?"":`<span><b>${formatCount(p.following)}</b> FOLLOWING</span>`}<span><b>${posts.filter(x=>x.profileId===p.id).length}</b> POSTS</span><span><b>${p.artist?"ARTIST":"MEMBER"}</b></span></div><p>${p.artist?`♫ ${esc(p.musicName)}`:"Not listed as an artist."}</p><p>Profile ID: <code>${esc(p.id)}</code></p>`,`<div class="modal-actions"><button class="secondary-btn" id="copyProfile">COPY PROFILE ID</button><button class="primary-btn" id="closeProfile">CLOSE</button></div>`,effectClass);
  $("#closeProfile").onclick=closeModal;
  $("#copyProfile").onclick=()=>{navigator.clipboard?.writeText(p.id);toast("Profile ID copied.")};
 }
