@@ -85,7 +85,7 @@ function usernameLabel(person,text){
  if(!effect?.enabled||colors.length<2)return esc(text);
  if(effect.badgeOfHonor){
   const letters=Array.from(text).map((letter,index)=>letter===" "?'<span class="username-effect-letter username-effect-space">&nbsp;</span>':`<span class="username-effect-letter" style="--letter-index:${index}">${esc(letter)}</span>`).join("");
-  return `<span class="username-effect username-effect--badge-of-honor" aria-label="${esc(text)}" style="--username-shades:${colors.join(",")};--username-glow:${colors[0]}"><span class="username-effect-letters">${letters}</span><span class="username-effect-impact" aria-hidden="true"></span></span>`;
+  return `<span class="username-effect username-effect--badge-of-honor" aria-label="${esc(text)}" style="--username-shades:${colors.join(",")};--username-glow:${colors[0]}"><span class="username-effect-letters">${letters}</span></span>`;
  }
  return `<span class="username-effect" style="--username-shades:${colors.join(",")}">${esc(text)}</span>`;
 }
@@ -585,12 +585,12 @@ async function startCommentateVersionCheck() {
     const response = await fetch(`${COMMENTATE_VERSION_URL.href}?t=${Date.now()}`, { cache: "no-store" });
     if (response.ok) {
       const data = await response.json();
-      window.commentateCurrentVersion = String(data.version || "1.0.0");
+      window.commentateCurrentVersion = String(data.version || "1.0.3");
     } else {
-      window.commentateCurrentVersion = "1.0.0";
+      window.commentateCurrentVersion = "1.0.3";
     }
   } catch (error) {
-    window.commentateCurrentVersion = "1.0.0";
+    window.commentateCurrentVersion = "1.0.3";
   }
   // Check every minute; visitors already on the page will be notified after deployment.
   window.setInterval(checkForCommentateUpdate, 60000);
