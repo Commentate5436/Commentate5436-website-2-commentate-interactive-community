@@ -463,9 +463,9 @@ function profileModal(id){
  const effectClass=effects.moonydays?"profile-card--moonydays":effects.festiveBatHood?"profile-card--festive-bat":"";
  const theme=effects.moonydays?{name:"moonydays",image:"Badges/MoonyLights.png"}:effects.festiveBatHood?{name:"festive-bat",image:"Badges/FeestiveBatHood.png"}:null;
  const heroClass=theme?`profile-hero profile-hero--${theme.name}`:"profile-hero";
- const heroStyle=p.profileBackground&&!theme?`style="background-image:linear-gradient(#100d14bb,#100d14dd),url('${esc(p.profileBackground)}');background-size:cover;background-position:center;padding:14px;border-radius:12px"`:"";
+ const heroStyle=p.profileBackground&&!theme?`style="background-image:linear-gradient(180deg,rgba(10,10,14,.35) 0%,rgba(10,10,14,.85) 100%),url('${esc(p.profileBackground)}');background-size:cover;background-position:center;padding:14px;border-radius:12px"`:"";
  const themeArt=theme?`<img class="profile-card-theme-art" src="${theme.image}" alt="">`:"";
- modal(`<div class="${heroClass}" ${heroStyle}>${themeArt}${avatar(p)}<div><h2>${usernameLabel(p,p.displayName)}</h2><p>@${usernameLabel(p,p.username)} ${badge(p)}</p></div></div>`,`<p>${esc(p.bio)}</p><div class="profile-stats"><span><b>${formatCount(p.followers)}</b> FOLLOWERS</span>${p.following===undefined?"":`<span><b>${formatCount(p.following)}</b> FOLLOWING</span>`}<span><b>${posts.filter(x=>x.profileId===p.id).length}</b> POSTS</span><span><b>${p.artist?"ARTIST":"MEMBER"}</b></span></div><p>${p.artist?`♫ ${esc(p.musicName)}`:"Not listed as an artist."}</p><p>Profile ID: <code>${esc(p.id)}</code></p>`,`<div class="modal-actions"><button class="secondary-btn" id="copyProfile">COPY PROFILE ID</button><button class="primary-btn" id="closeProfile">CLOSE</button></div>`,effectClass);
+ modal(`<div class="${heroClass}" ${heroStyle}>${themeArt}${avatar(p)}<div><h2 class="profile-card-name">${usernameLabel(p,p.displayName)}</h2><p class="profile-card-handle">@${usernameLabel(p,p.username)} ${badge(p)}</p></div></div>`,`<p>${esc(p.bio)}</p><div class="profile-stats"><span><b>${formatCount(p.followers)}</b> FOLLOWERS</span>${p.following===undefined?"":`<span><b>${formatCount(p.following)}</b> FOLLOWING</span>`}<span><b>${posts.filter(x=>x.profileId===p.id).length}</b> POSTS</span><span><b>${p.artist?"ARTIST":"MEMBER"}</b></span></div><p>${p.artist?`♫ ${esc(p.musicName)}`:"Not listed as an artist."}</p><p>Profile ID: <code>${esc(p.id)}</code></p>`,`<div class="modal-actions"><button class="secondary-btn" id="copyProfile">COPY PROFILE ID</button><button class="primary-btn" id="closeProfile">CLOSE</button></div>`,effectClass);
  $("#closeProfile").onclick=closeModal;
  $("#copyProfile").onclick=()=>{navigator.clipboard?.writeText(p.id);toast("Profile ID copied.")};
 }
@@ -585,12 +585,12 @@ async function startCommentateVersionCheck() {
     const response = await fetch(`${COMMENTATE_VERSION_URL.href}?t=${Date.now()}`, { cache: "no-store" });
     if (response.ok) {
       const data = await response.json();
-      window.commentateCurrentVersion = String(data.version || "1.0.3");
+      window.commentateCurrentVersion = String(data.version || "1.0.4");
     } else {
-      window.commentateCurrentVersion = "1.0.3";
+      window.commentateCurrentVersion = "1.0.4";
     }
   } catch (error) {
-    window.commentateCurrentVersion = "1.0.3";
+    window.commentateCurrentVersion = "1.0.4";
   }
   // Check every minute; visitors already on the page will be notified after deployment.
   window.setInterval(checkForCommentateUpdate, 60000);
