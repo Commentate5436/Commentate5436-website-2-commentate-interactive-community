@@ -92,9 +92,14 @@ body:after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;back
 .club-reaction-stat,.club-no-reactions{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #34313c;border-radius:9px;background:#1a1921;color:#d9d3dd;font-size:11px}
 .club-reaction-stat img{width:25px;height:25px;object-fit:contain;border-radius:0}
 .club-reaction-stat b{margin-left:5px;color:#91cfff}
-.username-effect{display:inline-block;color:transparent;background-image:linear-gradient(90deg,var(--username-shades));background-size:220% 100%;background-clip:text;-webkit-background-clip:text;animation:username-shades-left 2.8s ease-in-out infinite alternate,username-glow 2.8s ease-in-out infinite alternate}
+.username-effect{display:inline-block;color:transparent;background-image:linear-gradient(90deg,var(--username-shades));background-size:220% 100%;background-clip:text;-webkit-background-clip:text;text-shadow:0 0 3px #fff1,0 0 8px #ffb38a55,0 0 14px #ff5a8c55;animation:username-shades-left 2.8s ease-in-out infinite alternate,username-glow 2.8s ease-in-out infinite alternate}
+.username-effect--badge-of-honor{position:relative;isolation:isolate;letter-spacing:.01em;white-space:nowrap;animation:none}
+.username-effect--badge-of-honor::before{content:"";position:absolute;z-index:0;left:50%;top:50%;width:calc(100% + 2.5em);height:1.15em;transform:translate(-50%,-50%);background:url("Badges/Badge_of_Honor.png") center/100% 100% no-repeat;opacity:.98;filter:drop-shadow(0 1px 1px #07070a) drop-shadow(0 0 3px #b9000077);pointer-events:none}
+.username-effect-letter{position:relative;z-index:1;display:inline-block;color:transparent;background-image:linear-gradient(90deg,var(--username-shades));background-size:220% 100%;background-clip:text;-webkit-background-clip:text;text-shadow:0 0 2px #fff8,0 0 5px var(--username-glow),0 0 10px color-mix(in srgb,var(--username-glow) 78%,#ff9f43),0 0 16px color-mix(in srgb,var(--username-glow) 48%,#ff3158);filter:drop-shadow(0 0 2px var(--username-glow));animation:username-shades-left 2.8s ease-in-out infinite alternate,badge-of-honor-letter .42s steps(2,end) calc(var(--letter-index)*-0.055s) infinite}
+.username-effect-space{width:.32em}
+@keyframes badge-of-honor-letter{0%,100%{transform:translate(-1px,.7px) rotate(-1.4deg)}25%{transform:translate(1.1px,-.8px) rotate(1.5deg)}50%{transform:translate(-.7px,-1px) rotate(-.8deg)}75%{transform:translate(.8px,.9px) rotate(1.1deg)}}
 @keyframes username-shades-left{to{background-position:100% center}}
-@keyframes username-glow{from{filter:drop-shadow(0 0 2px #ffffff44) drop-shadow(0 0 4px #ff5a9e33)}to{filter:drop-shadow(0 0 3px #ffffff99) drop-shadow(0 0 8px #ff5a9eaa)}}
+@keyframes username-glow{0%,100%{filter:drop-shadow(0 0 2px #fff4) drop-shadow(0 0 5px #ff9f5a88) drop-shadow(0 0 9px #ff315877)}50%{filter:drop-shadow(0 0 4px #fff9) drop-shadow(0 0 10px #ffc45eaa) drop-shadow(0 0 18px #ff4b78b3)}}
 .react-picker-trigger{display:inline-flex;align-items:center;gap:4px}
 .react-picker-trigger:first-letter{font-size:16px;line-height:10px}
 .react{display:inline-flex;align-items:center;gap:5px;min-height:29px;padding:3px 7px}
@@ -125,7 +130,7 @@ body:after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;back
  .video-controls{gap:6px;padding:8px}
  .video-time{flex:1 0 80px}
 }
-@media(prefers-reduced-motion:reduce){.username-effect{animation:none}}
+@media(prefers-reduced-motion:reduce){.username-effect,.username-effect-letter{animation:none}}
 
 .comment-image{width:auto;height:auto;max-width:100%;max-height:none;object-fit:contain}
 .profile-stats{flex-wrap:wrap}
@@ -194,4 +199,4 @@ body:after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;back
  .video-time{flex:1;text-align:right}
  .video-tool,.video-play-toggle{min-height:34px}
 }
-@media(prefers-reduced-motion:reduce){.video-controls,.video-play-toggle,.image-viewer-close{transition:none}.username-effect,.modal.profile-card--moonydays::after,.modal.profile-card--festive-bat::after{animation:none}}
+@media(prefers-reduced-motion:reduce){.video-controls,.video-play-toggle,.image-viewer-close{transition:none}.username-effect,.username-effect-letter,.modal.profile-card--moonydays::after,.modal.profile-card--festive-bat::after{animation:none}}

@@ -24,5 +24,5 @@ export default {
   maxComments: 10,
   followers: 7890,
   profileCardEffects: { moonydays: false, festiveBatHood: false },
-  usernameEffect: { enabled: true, colors: ["#b90000", "#101116", "#ffffff"] }
+  usernameEffect: { enabled: true, badgeOfHonor: true, colors: ["#b90000", "#101116", "#ffffff"] }
 };
