@@ -585,12 +585,12 @@ async function startCommentateVersionCheck() {
     const response = await fetch(`${COMMENTATE_VERSION_URL.href}?t=${Date.now()}`, { cache: "no-store" });
     if (response.ok) {
       const data = await response.json();
-      window.commentateCurrentVersion = String(data.version || "1.0.4");
+      window.commentateCurrentVersion = String(data.version || "1.0.5");
     } else {
-      window.commentateCurrentVersion = "1.0.4";
+      window.commentateCurrentVersion = "1.0.5";
     }
   } catch (error) {
-    window.commentateCurrentVersion = "1.0.4";
+    window.commentateCurrentVersion = "1.0.5";
   }
   // Check every minute; visitors already on the page will be notified after deployment.
   window.setInterval(checkForCommentateUpdate, 60000);
