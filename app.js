@@ -85,7 +85,7 @@ function usernameLabel(person,text){
  if(!effect?.enabled||colors.length<2)return esc(text);
  if(effect.badgeOfHonor){
   const letters=Array.from(text).map((letter,index)=>letter===" "?'<span class="username-effect-letter username-effect-space">&nbsp;</span>':`<span class="username-effect-letter" style="--letter-index:${index}">${esc(letter)}</span>`).join("");
-  return `<span class="username-effect username-effect--badge-of-honor" aria-label="${esc(text)}" style="--username-shades:${colors.join(",")};--username-glow:${colors[0]}">${letters}</span>`;
+  return `<span class="username-effect username-effect--badge-of-honor" aria-label="${esc(text)}" style="--username-shades:${colors.join(",")};--username-glow:${colors[0]}"><img class="username-effect-spear" src="Badges/Badge_of_Honor.png" alt=""><span class="username-effect-letters">${letters}</span></span>`;
  }
  return `<span class="username-effect" style="--username-shades:${colors.join(",")}">${esc(text)}</span>`;
 }
