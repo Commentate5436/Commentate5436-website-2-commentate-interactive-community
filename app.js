@@ -82,12 +82,11 @@ const reactionImage = key => {
 function usernameLabel(person,text){
  const effect=person.usernameEffect;
  const colors=Array.isArray(effect?.colors)?effect.colors.filter(color=>/^#[\da-f]{3}(?:[\da-f]{3})?$/i.test(color)):[];
- if(!effect?.enabled||colors.length<2)return esc(text);
- if(effect.badgeOfHonor){
-  const letters=Array.from(text).map((letter,index)=>letter===" "?'<span class="username-effect-letter username-effect-space">&nbsp;</span>':`<span class="username-effect-letter" style="--letter-index:${index}">${esc(letter)}</span>`).join("");
-  return `<span class="username-effect username-effect--badge-of-honor" aria-label="${esc(text)}" style="--username-shades:${colors.join(",")};--username-glow:${colors[0]}"><span class="username-effect-letters">${letters}</span></span>`;
- }
- return `<span class="username-effect" style="--username-shades:${colors.join(",")};--username-glow:${colors[0]}">${esc(text)}</span>`;
+ if(!effect?.enabled||colors.length<1)return esc(text);
+ const repeatedColors=[...colors,...colors];
+ const gradient=esc(`linear-gradient(90deg, ${repeatedColors.join(", ")})`);
+ const badgeClass=effect.badgeOfHonor?" username-effect--badge-of-honor":"";
+ return `<span class="username-effect${badgeClass}" aria-label="${esc(text)}" style="--username-gradient:${gradient};--username-glow-primary:${esc(colors[0])};--username-glow-secondary:${esc(colors[colors.length-1])}">${esc(text)}</span>`;
 }
 const avatar = p => `<img class="avatar" src="${esc(p.avatar)}" alt="">`;
 const avatarLink = p => `<button class="profile-avatar-link" type="button" data-profile="${esc(p.id)}" aria-label="View ${esc(p.displayName)} profile">${avatar(p)}</button>`;
@@ -481,7 +480,7 @@ $("#peopleNav").onclick = () => {
   const peopleList = profiles.map(person => `
     <p>
       <button class="action" data-profile="${esc(person.id)}">
-        ${esc(person.displayName)} · @${esc(person.username)}
+        ${usernameLabel(person,person.displayName)} · @${usernameLabel(person,person.username)}
         ${person.verified ? "✓" : ""}
       </button>
     </p>
