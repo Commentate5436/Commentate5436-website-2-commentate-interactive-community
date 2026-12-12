@@ -92,20 +92,17 @@ body:after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;back
 .club-reaction-stat,.club-no-reactions{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #34313c;border-radius:9px;background:#1a1921;color:#d9d3dd;font-size:11px}
 .club-reaction-stat img{width:25px;height:25px;object-fit:contain;border-radius:0}
 .club-reaction-stat b{margin-left:5px;color:#91cfff}
-.username-effect{display:inline-block;color:transparent;background-image:linear-gradient(90deg,var(--username-shades));background-size:220% 100%;background-clip:text;-webkit-background-clip:text;text-shadow:0 1px 1px #0008,0 0 3px #ff9f6a55,0 0 7px #ff31583d;animation:username-shades-left 3.2s ease-in-out infinite alternate}
+.username-effect{display:inline-block;color:transparent;background-image:linear-gradient(90deg,var(--username-shades));background-size:280% 100%;background-clip:text;-webkit-background-clip:text;text-shadow:0 1px 1px #0008,0 0 3px var(--username-glow,#ff3158),0 0 8px var(--username-glow,#ff3158),0 0 15px color-mix(in srgb,var(--username-glow,#ff3158) 55%,transparent);animation:username-shades-right 1.9s linear infinite,username-glow 2.4s ease-in-out infinite alternate}
 .username-effect--badge-of-honor{position:relative;overflow:visible;letter-spacing:.01em;white-space:nowrap;animation:none}
 .username-effect--badge-of-honor::before{content:"";position:absolute;z-index:0;left:50%;top:50%;width:calc(100% + 4em);max-width:none;height:1.65em;transform:translate(-50%,-50%);background:url("Badges/Badge_of_Honor.png") center/100% 100% no-repeat;opacity:.92;filter:drop-shadow(0 1px 1px #080609);pointer-events:none}
 .username-effect-letters{position:relative;z-index:1}
-.username-effect-letter{position:relative;z-index:1;display:inline-block;color:transparent;background-image:linear-gradient(90deg,var(--username-shades));background-size:220% 100%;background-clip:text;-webkit-background-clip:text;text-shadow:0 1px 1px #0008,0 0 3px #ff9f6a55,0 0 7px #ff31583d;animation:username-shades-left 3.2s ease-in-out infinite alternate,badge-of-honor-letter .9s ease-in-out calc(var(--letter-index)*-0.08s) infinite alternate}
+.username-effect-letter{position:relative;z-index:1;display:inline-block;color:transparent;background-image:linear-gradient(90deg,var(--username-shades));background-size:280% 100%;background-clip:text;-webkit-background-clip:text;text-shadow:0 1px 1px #0008,0 0 3px var(--username-glow,#ff3158),0 0 8px var(--username-glow,#ff3158),0 0 15px color-mix(in srgb,var(--username-glow,#ff3158) 55%,transparent);animation:username-shades-right 1.9s linear infinite,username-glow 2.4s ease-in-out infinite alternate}
 .username-effect-space{width:.32em}
 .profile-card-name{line-height:1.15;text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 4px rgba(255,60,172,.85),0 0 12px rgba(255,20,147,.45)}
-.profile-card-name .username-effect{filter:none;animation:none;text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 4px rgba(255,60,172,.85),0 0 12px rgba(255,20,147,.45)}
-.profile-card-name .username-effect-letter{filter:none;transform:none;animation:none;text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 4px rgba(255,60,172,.85),0 0 12px rgba(255,20,147,.45)}
+.profile-card-name .username-effect,.profile-card-name .username-effect-letter{filter:none;text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 5px var(--username-glow,#ff3158),0 0 12px var(--username-glow,#ff3158)}
 .profile-card-handle{line-height:1.4;color:#f8edf3;text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 6px rgba(255,60,172,.5)}
-.profile-card-handle .username-effect{filter:none;animation:none;text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 6px rgba(255,60,172,.5)}
-.profile-card-handle .username-effect-letter{filter:none;transform:none;animation:none;text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 6px rgba(255,60,172,.5)}
-@keyframes badge-of-honor-letter{0%,100%{transform:translate(-.55px,.38px) rotate(-.45deg)}35%{transform:translate(.62px,-.42px) rotate(.5deg)}68%{transform:translate(-.35px,-.28px) rotate(-.25deg)}}
-@keyframes username-shades-left{to{background-position:100% center}}
+.profile-card-handle .username-effect,.profile-card-handle .username-effect-letter{filter:none;text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 6px var(--username-glow,#ff3158),0 0 11px var(--username-glow,#ff3158)}
+@keyframes username-shades-right{from{background-position:0% center}to{background-position:100% center}}
 @keyframes username-glow{0%,100%{filter:drop-shadow(0 0 1px #fff2) drop-shadow(0 0 3px #ffb56b55) drop-shadow(0 0 5px #ff315845)}50%{filter:drop-shadow(0 0 2px #fff5) drop-shadow(0 0 5px #ffd17a66) drop-shadow(0 0 8px #ff4b7866)}}
 .react-picker-trigger{display:inline-flex;align-items:center;gap:4px}
 .react-picker-trigger:first-letter{font-size:16px;line-height:10px}

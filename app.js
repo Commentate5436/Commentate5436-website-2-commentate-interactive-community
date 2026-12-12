@@ -87,7 +87,7 @@ function usernameLabel(person,text){
   const letters=Array.from(text).map((letter,index)=>letter===" "?'<span class="username-effect-letter username-effect-space">&nbsp;</span>':`<span class="username-effect-letter" style="--letter-index:${index}">${esc(letter)}</span>`).join("");
   return `<span class="username-effect username-effect--badge-of-honor" aria-label="${esc(text)}" style="--username-shades:${colors.join(",")};--username-glow:${colors[0]}"><span class="username-effect-letters">${letters}</span></span>`;
  }
- return `<span class="username-effect" style="--username-shades:${colors.join(",")}">${esc(text)}</span>`;
+ return `<span class="username-effect" style="--username-shades:${colors.join(",")};--username-glow:${colors[0]}">${esc(text)}</span>`;
 }
 const avatar = p => `<img class="avatar" src="${esc(p.avatar)}" alt="">`;
 const avatarLink = p => `<button class="profile-avatar-link" type="button" data-profile="${esc(p.id)}" aria-label="View ${esc(p.displayName)} profile">${avatar(p)}</button>`;
