@@ -12,6 +12,21 @@ export default {
   badge: "Co-Worker",
   badgeImage: "Artist",
   verified: true,
+  verifiedImage: "Badges/verified.png",
+  
+  // Member badges: replace an id or image path to display a badge next to verified.
+  badges: [
+    { id: "", name: "", image: "" },
+    { id: "", name: "", image: "" },
+    { id: "", name: "", image: "" },
+    { id: "", name: "", image: "" },
+    { id: "", name: "", image: "" },
+    { id: "", name: "", image: "" },
+    { id: "", name: "", image: "" },
+    { id: "", name: "", image: "" },
+    { id: "", name: "", image: "" },
+    { id: "", name: "", image: "" }
+  ],
 
   // Music / artist details
   artist: true,

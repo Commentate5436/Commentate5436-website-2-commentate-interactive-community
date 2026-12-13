@@ -12,6 +12,21 @@ export default {
   badge: "Leader",
   badgeImage: "",
   verified: true,
+  verifiedImage: "Badges/verified.png",
+  
+  // Member badges: replace an id or image path to display a badge next to verified.
+  badges: [
+    { id: "commentate-admin", name: "commentate-admin", image: "Badges/Commentate_admin.png" },
+    { id: "", name: "", image: "" },
+    { id: "", name: "", image: "" },
+    { id: "", name: "", image: "" },
+    { id: "", name: "", image: "" },
+    { id: "", name: "", image: "" },
+    { id: "", name: "", image: "" },
+    { id: "", name: "", image: "" },
+    { id: "", name: "", image: "" },
+    { id: "", name: "", image: "" }
+  ],
 
   // Music / artist details
   artist: false,

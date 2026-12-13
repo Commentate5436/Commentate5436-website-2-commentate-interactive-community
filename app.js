@@ -37,6 +37,7 @@ import angel from "./profiles/angel.js";
 import Spushhhh from "./profiles/Spushhhh.js";
 import Phantomk from "./profiles/Phantomk.js";
 
+const VERIFIED_IMAGE = "assets/verified.png";
 
 import {posts as seedPosts, settings} from "./data/content.js";
 import {reactionImages} from "./reacts/reactions.js";
@@ -99,16 +100,25 @@ const badge = p => {
  const label=p.badge||p.badgeImage;
  if(label)badges.push(`<span class="badge">${p.badgeImage?`${esc(p.badgeImage)} `:""}${esc(p.badge||"")}</span>`);
  if(p.verified){
-  const verifiedImage=p.verifiedImage||"assets/verified.png";
+  const verifiedImage=p.verifiedImage||VERIFIED_IMAGE;
   badges.push(`<img class="verified-badge" src="${esc(verifiedImage)}" alt="Verified" title="Verified">`);
  }
  if(effects.moonydays)badges.push('<span class="profile-theme-badge profile-theme-badge--moonydays"><img src="Badges/MoonyLights.png" alt=""><span>Moony Lights</span></span>');
  if(effects.festiveBatHood)badges.push('<span class="profile-theme-badge profile-theme-badge--festive-bat"><img src="Badges/FeestiveBatHood.png" alt=""><span>Festive Bat Hood</span></span>');
  if(Array.isArray(p.badges)){
   p.badges.forEach(badgeConfig=>{
-   if(!badgeConfig?.image)return;
+   if(!badgeConfig)return;
+   let badgeImage=badgeConfig.image||"";
+   if(!badgeImage&&badgeConfig.id){
+    badgeImage=badgeConfig.id.includes("/")||badgeConfig.id.toLowerCase().endsWith(".png")
+     ?badgeConfig.id
+     :`Badges/${badgeConfig.id}.png`;
+   }
+   if(!badgeImage)return;
    const name=badgeConfig.name||badgeConfig.label||"Profile badge";
-   badges.push(`<span class="profile-theme-badge${badgeConfig.className?` ${esc(badgeConfig.className)}`:""}" title="${esc(name)}"><img src="${esc(badgeConfig.image)}" alt="${esc(name)}">${badgeConfig.label?`<span>${esc(badgeConfig.label)}</span>`:""}</span>`);
+   const hasLabel=Boolean(badgeConfig.label);
+   const description=badgeConfig.description||"Awarded to selected Commentate members.";
+   badges.push(`<span class="profile-theme-badge${hasLabel?"":" profile-badge-image"}${badgeConfig.className?` ${esc(badgeConfig.className)}`:""}" role="button" tabindex="0" data-badge-name="${esc(name)}" data-badge-image="${esc(badgeImage)}" data-badge-description="${esc(description)}" title="${esc(name)}" aria-label="View ${esc(name)} badge"><img src="${esc(badgeImage)}" alt="${esc(name)}">${badgeConfig.label?`<span>${esc(badgeConfig.label)}</span>`:""}</span>`);
   });
  }
  return badges.length?`<span class="profile-badges">${badges.join("")}</span>`:"";
@@ -207,6 +217,19 @@ function render(){
 }
 function modal(title,body,actions="",className=""){ $("#modalRoot").innerHTML=`<div class="modal-backdrop"><div class="modal ${esc(className)}"><h2>${title}</h2>${body}${actions}</div></div>`;$("#modalRoot").querySelector(".modal-backdrop").addEventListener("click",e=>{if(e.target.classList.contains("modal-backdrop"))closeModal()})}
 function closeModal(){$("#modalRoot").innerHTML=""}
+function badgeModal(name,image,description){
+ modal("MEMBER BADGE",`
+  <div class="badge-detail">
+   <img src="${esc(image)}" alt="${esc(name)}">
+   <div>
+    <h3>${esc(name)}</h3>
+    <p>${esc(description)}</p>
+   </div>
+  </div>`,
+ `<div class="modal-actions"><button class="primary-btn" id="closeBadge">CLOSE</button></div>`,
+ "badge-modal");
+ $("#closeBadge").onclick=closeModal;
+}
 function openImageViewer(src){
  const root=$("#modalRoot");
  const close=()=>{
@@ -447,7 +470,7 @@ function renderClubs(){
   <div class="clubs-heading"><div><div class="eyebrow">YOUR COMMUNITY, YOUR CREW</div><h1>Find your <em>club.</em></h1><p>Verified spaces made by the people who make Commentate feel like home.</p></div><span class="clubs-heading-mark" aria-hidden="true">✦</span></div>
   <div class="clubs-grid">${clubs.map(club=>`
    <button class="club-card" type="button" data-club="${esc(club.id)}" style="--club-bg:url(&quot;${esc(club.background)}&quot;)">
-    <span class="club-cover"></span><span class="club-card-content"><img class="club-avatar" src="${esc(club.avatar)}" alt=""><span class="club-copy"><b>${esc(club.name)}${club.verified?` <img class="club-verified" src="assets/verified.png" alt="Verified">`:""}</b><small>${formatCount(club.members)} members · ${formatCount(club.following)} following</small></span><span class="club-open" aria-hidden="true">↗</span></span>
+    <span class="club-cover"></span><span class="club-card-content"><img class="club-avatar" src="${esc(club.avatar)}" alt=""><span class="club-copy"><b>${esc(club.name)}${club.verified?` <img class="club-verified" src="${esc(VERIFIED_IMAGE)}" alt="Verified">`:""}</b><small>${formatCount(club.members)} members · ${formatCount(club.following)} following</small></span><span class="club-open" aria-hidden="true">↗</span></span>
     <span class="club-card-stats"><span>♥ ${formatCount(club.likes)} likes</span><span>✦ ${formatCount(club.reactions.reduce((total,reaction)=>total+(Number(reaction.count)||0),0))} reactions</span></span>
    </button>`).join("")}</div>`;
 }
@@ -464,7 +487,7 @@ function clubModal(id){
  const reactions=club.reactions.length
   ?club.reactions.map(reaction=>{const image=reaction.image&&reactionImage(reaction.image);const label=reaction.label||reaction.image||"Reaction";return `<span class="club-reaction-stat">${image?`<img src="${esc(image)}" alt="${esc(label)}">`:esc(label)} <b>${formatCount(reaction.count)}</b></span>`}).join("")
   :`<span class="club-no-reactions">No reactions yet</span>`;
- modal(`<div class="club-modal-hero" style="--club-bg:url(&quot;${esc(club.background)}&quot;)"><img src="${esc(club.avatar)}" alt=""><div><h2>${esc(club.name)}${club.verified?` <img class="club-verified" src="assets/verified.png" alt="Verified">`:""}</h2><p>Verified Commentate club</p></div></div>`,
+ modal(`<div class="club-modal-hero" style="--club-bg:url(&quot;${esc(club.background)}&quot;)"><img src="${esc(club.avatar)}" alt=""><div><h2>${esc(club.name)}${club.verified?` <img class="club-verified" src="${esc(VERIFIED_IMAGE)}" alt="Verified">`:""}</h2><p>Verified Commentate club</p></div></div>`,
   `<div class="club-detail-stats"><div><b>${formatCount(club.members)}</b><span>MEMBERS</span></div><div><b>${formatCount(club.following)}</b><span>FOLLOWING</span></div><div><b>${formatCount(club.likes)}</b><span>LIKES</span></div></div><h3 class="club-detail-heading">REACTIONS</h3><div class="club-reaction-stats">${reactions}</div><p>Edit this club's members, following, likes, and reactions in <code>clubs/clubs.js</code>.</p>`,
   `<div class="modal-actions"><button class="primary-btn" id="closeProfile">CLOSE</button></div>`);
  $("#closeProfile").onclick=closeModal;
@@ -517,6 +540,7 @@ $("#homeNav").onclick=()=>showView("feed");
 
 document.body.addEventListener("click",e=>{
  let el=e.target.closest("[data-image-viewer]");if(el){openImageViewer(el.dataset.imageViewer);return}
+ el=e.target.closest("[data-badge-name]");if(el){badgeModal(el.dataset.badgeName,el.dataset.badgeImage,el.dataset.badgeDescription);return}
  el=e.target.closest("[data-profile]");if(el){profileModal(el.dataset.profile);return}
  el=e.target.closest("[data-club]");if(el){clubModal(el.dataset.club);return}
  el=e.target.closest("[data-like]");if(el){let p=posts.find(x=>x.id===el.dataset.like);p.liked=!p.liked;p.likes=Math.max(0,(p.likes||0)+(p.liked?1:-1));render();return}
@@ -533,6 +557,13 @@ document.body.addEventListener("click",e=>{
  el=e.target.closest("[data-edit-comment]");if(el){if(!admin)return askPin();let [pid,cid]=el.dataset.editComment.split("|");let c=posts.find(p=>p.id===pid).comments.find(c=>c.id===cid);let t=prompt("Edit comment:",c.text);if(t!==null){c.text=t;render()}return}
  el=e.target.closest("[data-delete-comment]");if(el&&admin){let [pid,cid]=el.dataset.deleteComment.split("|");let p=posts.find(p=>p.id===pid);p.comments=p.comments.filter(c=>c.id!==cid);render();return}
 });
+document.body.addEventListener("keydown",e=>{
+ if(e.key!=="Enter"&&e.key!==" ")return;
+ const el=e.target.closest("[data-badge-name]");
+ if(!el)return;
+ e.preventDefault();
+ badgeModal(el.dataset.badgeName,el.dataset.badgeImage,el.dataset.badgeDescription);
+});
 $("#adminBtn").insertAdjacentHTML("beforebegin",`<button id="newPost" class="icon-btn" title="Create post" aria-label="Create post">＋</button><button id="accountPost" class="icon-btn" title="Create a post as the selected account" aria-label="Create a post as the selected account">★</button><button id="accountSwitch" class="icon-btn account-switch-button" title="Switch posting account" aria-label="Switch posting and commenting account"><span aria-hidden="true">⟳</span></button>`);$("#newPost").onclick=()=>admin?postEditor():askPin();$("#accountPost").onclick=()=>postEditor(null,true);$("#accountSwitch").onclick=switchPostingAccount;updateAccountSwitchButton();
 $("#openPlayer").onclick=()=>$("#musicPlayer").classList.remove("hidden");$("#musicToggle").onclick=()=>$("#musicPlayer").classList.toggle("hidden");$("#closePlayer").onclick=()=>$("#musicPlayer").classList.add("hidden");$("#minPlayer").onclick=()=>$("#musicPlayer").classList.toggle("compact");
 const tracks=[
@@ -545,7 +576,53 @@ const tracks=[
 function fmt(s){return !isFinite(s)?"0:00":`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`}
 function madeBy(t){return `Made by @${t.artist}`}
 function loadTrack(i,play=false){track=(i+tracks.length)%tracks.length;$("#trackTitle").textContent=tracks[track].title;$("#nowTitle").textContent=tracks[track].title;$("#nowArtist").textContent=madeBy(tracks[track]);$("#trackArtist").textContent=madeBy(tracks[track]);audio.src=tracks[track].src;$("#trackList").innerHTML=tracks.map((t,j)=>`<button class="track-item ${j===track?'active':''}" data-track="${j}">♫ ${t.title}<small>Made by @${t.artist}</small></button>`).join("");if(play)audio.play().catch(()=>toast("Press play to start audio."));}
-$("#playTrack").onclick=()=>{if(audio.paused)audio.play().catch(()=>{});else audio.pause()};audio.onplay=()=>$("#playTrack").textContent="Ⅱ";audio.onpause=()=>$("#playTrack").textContent="▶";$("#nextTrack").onclick=()=>loadTrack(track+1,true);$("#prevTrack").onclick=()=>loadTrack(track-1,true);$("#trackList").onclick=e=>{let b=e.target.closest("[data-track]");if(b)loadTrack(+b.dataset.track,true)};audio.ontimeupdate=()=>{$("#seek").value=audio.duration?audio.currentTime/audio.duration*100:0;$("#elapsed").textContent=fmt(audio.currentTime);$("#duration").textContent=fmt(audio.duration)};$("#seek").oninput=()=>{if(audio.duration)audio.currentTime=audio.duration*$("#seek").value/100};audio.onended=()=>loadTrack(track+1,true);loadTrack(0);
+$("#playTrack").onclick=()=>{if(audio.paused)audio.play().catch(()=>{});else audio.pause()};audio.onplay=()=>$("#playTrack").textContent="Ⅱ";audio.onpause=()=>$("#playTrack").textContent="▶";$("#nextTrack").onclick=()=>loadTrack(track+1,true);$("#prevTrack").onclick=()=>loadTrack(track-1,true);$("#trackList").onclick=e=>{let b=e.target.closest("[data-track]");if(b)loadTrack(+b.dataset.track,true)};audio.ontimeupdate=()=>{$("#seek").value=audio.duration?audio.currentTime/audio.duration*100:0;$("#elapsed").textContent=fmt(audio.currentTime);$("#duration").textContent=fmt(audio.duration)};$("#seek").oninput=()=>{if(audio.duration)audio.currentTime=audio.duration*$("#seek").value/100};audio.onended=()=>{if(audio.loop){return;}loadTrack(track+1,true)};
+
+const savedVolume=Number(localStorage.getItem("commentateRadioVolume"));
+$("#volume").value=Number.isFinite(savedVolume)&&savedVolume>=0&&savedVolume<=100?savedVolume:70;
+let radioLastVolume=Number($("#volume").value)||70;
+function setRadioVolume(value){
+ const volume=Math.max(0,Math.min(100,Number(value)||0));
+ audio.volume=volume/100;
+ audio.muted=volume===0;
+ if(volume>0){
+  radioLastVolume=volume;
+  localStorage.setItem("commentateRadioVolume",String(volume));
+ }
+ $("#volume").value=volume;
+ $("#volumeValue").textContent=`${volume}%`;
+ $("#muteTrack").textContent=volume===0?"MUTE":"VOL";
+ $("#muteTrack").setAttribute("aria-pressed",audio.muted?"true":"false");
+}
+setRadioVolume($("#volume").value);
+$("#volume").oninput=()=>setRadioVolume($("#volume").value);
+$("#muteTrack").onclick=()=>{
+ if(audio.muted||audio.volume===0){
+  setRadioVolume(radioLastVolume);
+ }else{
+  setRadioVolume(0);
+ }
+};
+
+const savedSpeed=localStorage.getItem("commentateRadioSpeed");
+$("#playbackSpeed").value=["0.75","1","1.25","1.5","2"].includes(savedSpeed)?savedSpeed:"1";
+audio.playbackRate=Number($("#playbackSpeed").value);
+$("#playbackSpeed").onchange=()=>{
+ audio.playbackRate=Number($("#playbackSpeed").value);
+ localStorage.setItem("commentateRadioSpeed",$("#playbackSpeed").value);
+};
+
+const savedRepeat=localStorage.getItem("commentateRadioRepeat")==="true";
+audio.loop=savedRepeat;
+$("#repeatTrack").setAttribute("aria-pressed",savedRepeat?"true":"false");
+$("#repeatTrack").classList.toggle("active",savedRepeat);
+$("#repeatTrack").onclick=()=>{
+ audio.loop=!audio.loop;
+ $("#repeatTrack").setAttribute("aria-pressed",audio.loop?"true":"false");
+ $("#repeatTrack").classList.toggle("active",audio.loop);
+ localStorage.setItem("commentateRadioRepeat",String(audio.loop));
+};
+loadTrack(0);
 const player=$("#musicPlayer"),head=player.querySelector(".player-head");let drag=null;head.addEventListener("pointerdown",e=>{if(e.target.tagName==="BUTTON")return;let r=player.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};head.setPointerCapture(e.pointerId)});head.addEventListener("pointermove",e=>{if(!drag)return;player.style.left=(e.clientX-drag.x)+"px";player.style.top=(e.clientY-drag.y)+"px";player.style.right="auto";player.style.bottom="auto"});head.addEventListener("pointerup",()=>drag=null);
 render();setTimeout(()=>$("#loader").classList.add("done"),1500);
 persistentPostsReady=loadSavedPosts();
