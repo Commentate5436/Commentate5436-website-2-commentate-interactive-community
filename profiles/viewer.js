@@ -2,21 +2,21 @@
 export default {
   // Identity
   id: "viewer",
-  username: "You.",
-  displayName: "viewer",
+  username: "Commentate",
+  displayName: "Commentate",
   avatar: "assets/Viewer.png",
   profileBackground: "", // Optional image URL/path shown behind the profile card.
-  bio: "This is your own private account.",
+  bio: "This is the official Commentate account. This account is used to view the website and interact with the community.",
 
   // Name badge (set badge to "" to hide it)
-  badge: "Just vieewing",
+  badge: "owner,verified",
   badgeImage: "✦",
-  verified: false,
+  verified: true,
   verifiedImage: "Badges/verified.png",
   
   // Member badges: replace an id or image path to display a badge next to verified.
   badges: [
-    { id: "", name: "", image: "" },
+    { id: "commentate-admin", name: "commentate-admin", image: "Badges/Commentate_admin.png" },
     { id: "", name: "", image: "" },
     { id: "", name: "", image: "" },
     { id: "", name: "", image: "" },
@@ -39,5 +39,5 @@ export default {
   maxComments: 10,
   followers: 890,
   profileCardEffects: { moonydays: false, festiveBatHood: false },
-  usernameEffect: { enabled: false, colors: ["#ff3158", "#101116", "#ffffff"] }
+  usernameEffect: { enabled: true, colors: ["#ff0000", "#101116", "#ff0000"] }
 };

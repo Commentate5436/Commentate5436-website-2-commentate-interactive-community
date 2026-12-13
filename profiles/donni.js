@@ -1,0 +1,35 @@
+export default {
+  id: "donni",
+  username: "donniemossi",
+  displayName: "𝙳𝚘𝚗𝚗𝚒...",
+  avatar: "assets/𝙳𝚘𝚗𝚗𝚒....webp",
+  profileBackground: "",
+  bio: "",
+  badge: "",
+  badgeImage: "",
+  verified: true,
+  verifiedImage: "Badges/verified.png",
+  
+  // Member badges: replace an id or image path to display a badge next to verified.
+  badges: [
+    { id: "moony-lights", name: "Moony Lights", image: "Badges/MoonyLights.png" },
+    { id: "festive-bat-hood", name: "Festive Bat Hood", image: "Badges/FeestiveBatHood.png" },
+    { id: "", name: "", image: "" },
+    { id: "", name: "", image: "" },
+    { id: "", name: "", image: "" },
+    { id: "", name: "", image: "" },
+    { id: "", name: "", image: "" },
+    { id: "", name: "", image: "" },
+    { id: "", name: "", image: "" },
+    { id: "", name: "", image: "" }
+  ],
+  artist: false,
+  musicName: "",
+  canPost: true,
+  canEditOwn: false,
+  maxPosts: 10,
+  maxComments: 10,
+  followers: 70000,
+  profileCardEffects: { moonydays: false, festiveBatHood: false },
+  usernameEffect: { enabled: true, colors: ["#ffffff", "#101116", "#ffffff"] }
+};

@@ -12,8 +12,8 @@ export default {
   
   // Member badges: replace an id or image path to display a badge next to verified.
   badges: [
-    { id: "", name: "", image: "" },
-    { id: "", name: "", image: "" },
+    { id: "moony-lights", name: "Moony Lights", image: "Badges/MoonyLights.png" },
+    { id: "festive-bat-hood", name: "Festive Bat Hood", image: "Badges/FeestiveBatHood.png" },
     { id: "", name: "", image: "" },
     { id: "", name: "", image: "" },
     { id: "", name: "", image: "" },
@@ -30,6 +30,6 @@ export default {
   maxPosts: 10,
   maxComments: 10,
   followers: 7853332,
-  profileCardEffects: { moonydays: true, festiveBatHood: false },
+  profileCardEffects: { moonydays: false, festiveBatHood: false },
   usernameEffect: { enabled: false, colors: ["#ff3158", "#101116", "#ffffff"] }
 };

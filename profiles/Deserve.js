@@ -16,7 +16,7 @@ export default {
   
   // Member badges: replace an id or image path to display a badge next to verified.
   badges: [
-    { id: "", name: "", image: "" },
+    { id: "mt", name: "MUSIC-ARTIST", image: "Badges/MT!.png" },
     { id: "", name: "", image: "" },
     { id: "", name: "", image: "" },
     { id: "", name: "", image: "" },
@@ -39,5 +39,5 @@ export default {
   maxComments: 10,
   followers: 875789,
   profileCardEffects: { moonydays: false, festiveBatHood: false },
-  usernameEffect: { enabled: true, colors: ["#000000", "#101116", "#ffffff"] }
+  usernameEffect: { enabled: true, colors: ["#ff4d4d", "#101116", "#ffffff"] }
 };
