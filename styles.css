@@ -109,7 +109,7 @@ body:after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;back
   0 0 5px var(--username-glow-primary,#ff3158),
   0 0 10px var(--username-glow-secondary,#101116);
  white-space:nowrap;
- animation:username-gradient-flow 3.2s linear infinite;
+ animation:username-gradient-flow var(--username-duration,2.4s) linear infinite;
 }
 .username-effect--badge-of-honor{
  overflow:visible;

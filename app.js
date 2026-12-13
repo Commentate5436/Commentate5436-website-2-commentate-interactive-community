@@ -34,13 +34,15 @@ import veilAndVice from "./profiles/veil-and-vice.js";
 import anchor from "./profiles/anchor.js";
 import hazelshoneyroom from "./profiles/hazelshoneyroom.js";
 import angel from "./profiles/angel.js";
+import Spushhhh from "./profiles/Spushhhh.js";
+import Phantomk from "./profiles/Phantomk.js";
 
 
 import {posts as seedPosts, settings} from "./data/content.js";
 import {reactionImages} from "./reacts/reactions.js";
 import clubs from "./clubs/clubs.js";
 
-const profiles = [viewer, morning, pezpez, alex, tades, tozi, deserve, kuya, vamper, geekbar, geenaploy, onesways, noteface, lisvi, advise, grandna, xkj, lovya, noYears, pacificusAtaraxia, velvetvenom, leinberMens, morbidia, henmaside, moon, connie, sports, flipMoo, pixkurin, linneyConzi, plasx, veilAndVice, anchor, hazelshoneyroom,angel];
+const profiles = [viewer, morning, pezpez, alex, tades, tozi, deserve, kuya, vamper, geekbar, geenaploy, onesways, noteface, lisvi, advise, grandna, xkj, lovya, noYears, pacificusAtaraxia, velvetvenom, leinberMens, morbidia, henmaside, moon, connie, sports, flipMoo, pixkurin, linneyConzi, plasx, veilAndVice, anchor, hazelshoneyroom,angel, Spushhhh, Phantomk].sort((a,b)=>a.displayName.localeCompare(b.displayName,undefined,{sensitivity:"base"}));
 // The music player and admin comment composer use the site owner profile.
 // viewer.js is the configured owner profile for this build.
 const owner = viewer;
@@ -86,7 +88,8 @@ function usernameLabel(person,text){
  const repeatedColors=[...colors,...colors];
  const gradient=esc(`linear-gradient(90deg, ${repeatedColors.join(", ")})`);
  const badgeClass=effect.badgeOfHonor?" username-effect--badge-of-honor":"";
- return `<span class="username-effect${badgeClass}" aria-label="${esc(text)}" style="--username-gradient:${gradient};--username-glow-primary:${esc(colors[0])};--username-glow-secondary:${esc(colors[colors.length-1])}">${esc(text)}</span>`;
+ const duration=typeof effect.duration==="number"&&effect.duration>=1&&effect.duration<=10?`${effect.duration}s`:"2.4s";
+ return `<span class="username-effect${badgeClass}" aria-label="${esc(text)}" style="--username-gradient:${gradient};--username-duration:${duration};--username-glow-primary:${esc(colors[0])};--username-glow-secondary:${esc(colors[colors.length-1])}">${esc(text)}</span>`;
 }
 const avatar = p => `<img class="avatar" src="${esc(p.avatar)}" alt="">`;
 const avatarLink = p => `<button class="profile-avatar-link" type="button" data-profile="${esc(p.id)}" aria-label="View ${esc(p.displayName)} profile">${avatar(p)}</button>`;
@@ -95,9 +98,19 @@ const badge = p => {
  const badges=[];
  const label=p.badge||p.badgeImage;
  if(label)badges.push(`<span class="badge">${p.badgeImage?`${esc(p.badgeImage)} `:""}${esc(p.badge||"")}</span>`);
- if(p.verified)badges.push('<img class="verified-badge" src="assets/verified.png" alt="Verified" title="Verified">');
+ if(p.verified){
+  const verifiedImage=p.verifiedImage||"assets/verified.png";
+  badges.push(`<img class="verified-badge" src="${esc(verifiedImage)}" alt="Verified" title="Verified">`);
+ }
  if(effects.moonydays)badges.push('<span class="profile-theme-badge profile-theme-badge--moonydays"><img src="Badges/MoonyLights.png" alt=""><span>Moony Lights</span></span>');
  if(effects.festiveBatHood)badges.push('<span class="profile-theme-badge profile-theme-badge--festive-bat"><img src="Badges/FeestiveBatHood.png" alt=""><span>Festive Bat Hood</span></span>');
+ if(Array.isArray(p.badges)){
+  p.badges.forEach(badgeConfig=>{
+   if(!badgeConfig?.image)return;
+   const name=badgeConfig.name||badgeConfig.label||"Profile badge";
+   badges.push(`<span class="profile-theme-badge${badgeConfig.className?` ${esc(badgeConfig.className)}`:""}" title="${esc(name)}"><img src="${esc(badgeConfig.image)}" alt="${esc(name)}">${badgeConfig.label?`<span>${esc(badgeConfig.label)}</span>`:""}</span>`);
+  });
+ }
  return badges.length?`<span class="profile-badges">${badges.join("")}</span>`:"";
 };
 function timeAgo(d){let n=Math.max(0,Math.floor((Date.now()-new Date(d).getTime())/60000));return n<1?"just now":n<60?`${n}m ago`:n<1440?`${Math.floor(n/60)}h ago`:`${Math.floor(n/1440)}d ago`}
