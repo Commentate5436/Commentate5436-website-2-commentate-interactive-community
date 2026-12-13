@@ -3,8 +3,8 @@ export default {
   // Identity
   id: "kuya",
   username: "Kuya",
-  displayName: "POOSKI_BEAR",
-  avatar: "assets/kuya.gif",
+  displayName: "Kuya",
+  avatar: "assets/Kuya_pfp.jpg",
   profileBackground: "assets/kuya background.gif", // Optional image URL/path shown behind the profile card.
   bio: "Being yourself is more Attractive than being someone you're not.",
 
@@ -24,5 +24,5 @@ export default {
   maxComments: 10,
   followers: 7890,
   profileCardEffects: { moonydays: false, festiveBatHood: false },
-  usernameEffect: { enabled: true, badgeOfHonor: false, colors: ["#b90000", "#101116", "#ffffff"] }
+  usernameEffect: { enabled: true, badgeOfHonor: false, colors: ["#4c6dff", "#101116", "#ffffff"] }
 };

@@ -6,7 +6,7 @@ export default {
   displayName: "Phantomk",
   avatar: "assets/Phantomk.jpg",
   profileBackground: "assets/", // Optional image URL/path shown behind the profile card.
-  bio: "Yeah Im spushing yo body.. yeah.. Im spushhin yo body",
+  bio: "Music my heart up",
 
   // Name badge (set badge to "" to hide it)
   badge: "Co-worker,verified",
@@ -25,5 +25,5 @@ export default {
   maxComments: 10,
   followers: 890389,
   profileCardEffects: { moonydays: false, festiveBatHood: false },
-  usernameEffect: { enabled: true, badgeOfHonor: false, duration: 2.4, colors: ["#b90000", "#101116", "#ffffff"] }
+  usernameEffect: { enabled: true, badgeOfHonor: false, duration: 2.4, colors: ["#ffffff", "#101116", "#ffffff"] }
 };

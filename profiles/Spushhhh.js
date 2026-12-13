@@ -4,7 +4,7 @@ export default {
   id: "Spushhhh",
   username: "Spushhhh.",
   displayName: "Spushhhh",
-  avatar: "assets/tades.jpg",
+  avatar: "assets/Spushhhh.jpg",
   profileBackground: "assets/", // Optional image URL/path shown behind the profile card.
   bio: "Yeah Im spushing yo body.. yeah.. Im spushhin yo body",
 
@@ -25,5 +25,5 @@ export default {
   maxComments: 10,
   followers: 889083,
   profileCardEffects: { moonydays: false, festiveBatHood: false },
-  usernameEffect: { enabled: true, badgeOfHonor: false, duration: 2.4, colors: ["#b90000", "#101116", "#ffffff"] }
+  usernameEffect: { enabled: true, badgeOfHonor: false, duration: 2.4, colors: ["#ff9e4f", "#101116", "#ffffff"] }
 };
