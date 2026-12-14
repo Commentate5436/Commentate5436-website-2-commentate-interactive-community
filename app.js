@@ -18,7 +18,7 @@ import grandna from "./profiles/grandna.js";
 import xkj from "./profiles/xkj.js";
 import lovya from "./profiles/lovya.js";
 import noYears from "./profiles/no-years.js";
-import pacificusAtaraxia from "./profiles/pacificus-ataraxia.js";
+import sorowanai from "./profiles/sorowanai.js";
 import velvetvenom from "./profiles/velvetvenom.js";
 import leinberMens from "./profiles/leinber-mens.js";
 import morbidia from "./profiles/morbidia.js";
@@ -45,7 +45,7 @@ import {posts as seedPosts, settings} from "./data/content.js";
 import {reactionImages} from "./reacts/reactions.js";
 import clubs from "./clubs/clubs.js";
 
-const profiles = [viewer, morning, pezpez, alex, tades, tozi, deserve, kuya, vamper, geekbar, geenaploy, onesways, noteface, lisvi, advise, grandna, xkj, lovya, noYears, pacificusAtaraxia, velvetvenom, leinberMens, morbidia, henmaside, moon, connie, sports, flipMoo, pixkurin, linneyConzi, plasx, veilAndVice, anchor, hazelshoneyroom,angel, Spushhhh, Phantomk, donni, Porddie].sort((a,b)=>a.displayName.localeCompare(b.displayName,undefined,{sensitivity:"base"}));
+const profiles = [viewer, morning, pezpez, alex, tades, tozi, deserve, kuya, vamper, geekbar, geenaploy, onesways, noteface, lisvi, advise, grandna, xkj, lovya, noYears, velvetvenom, leinberMens, morbidia, henmaside, moon, connie, sports, flipMoo, pixkurin, linneyConzi, plasx, veilAndVice, anchor, hazelshoneyroom,angel, Spushhhh, Phantomk, donni, Porddie, sorowanai].sort((a,b)=>a.displayName.localeCompare(b.displayName,undefined,{sensitivity:"base"}));
 // The music player and admin comment composer use the site owner profile.
 // viewer.js is the configured owner profile for this build.
 const owner = viewer;
@@ -210,7 +210,7 @@ function render(){
   <div class="post-actions"><button class="action ${post.liked?'liked':''}" data-like="${esc(post.id)}">♥ ${formatCount(post.likes)} likes</button><button class="action" data-focus="${esc(post.id)}">↩ ${formatCount((post.comments||[]).length)} comments</button>${postSettings.reactionsEnabled?`<button class="action react-picker-trigger" data-react="${esc(post.id)}" aria-label="Choose a reaction">＋ <span>react</span></button>`:""}${admin?`<button class="action" data-delete="${esc(post.id)}">delete</button>`:""}</div>
   <div class="reactions">${postSettings.reactionsEnabled?Object.entries(post.reactions||{}).map(([e,n])=>{const image=reactionImage(e);return `<button class="react" data-react-existing="${esc(post.id)}|${esc(e)}" aria-label="React with ${image?"image":"emoji"} ${esc(e)}">${image?`<img src="${esc(image)}" alt="">`:`<span>${esc(e)}</span>`}<b>${formatCount(n)}</b></button>`}).join(""):""}</div>
   <div class="comments">${comments.map(c=>{let cp=profile(c.profileId);return `<div class="comment">${avatarLink(cp)}<div class="comment-content"><button class="comment-profile-link" type="button" data-profile="${esc(cp.id)}"><b>${usernameLabel(cp,cp.username)}</b>${badge(cp)}</button>${esc(c.text)}${c.image?`<button class="image-viewer-trigger comment-image-trigger" type="button" data-image-viewer="${esc(c.image)}" aria-label="View full comment image"><img class="comment-image" src="${esc(c.image)}" alt="Comment image"></button>`:""}<div class="comment-actions"><button class="comment-react-picker" type="button" data-comment-react-picker="${esc(post.id)}|${esc(c.id)}" aria-label="Choose a reaction" title="Choose a reaction">＋</button>${Object.entries(c.reactions||{}).map(([emoji,count])=>{const image=reactionImage(emoji);return `<button class="comment-react-count" data-comment-react="${esc(post.id)}|${esc(c.id)}|${esc(emoji)}" aria-label="React with ${image?"image":"emoji"} ${esc(emoji)}">${image?`<img src="${esc(image)}" alt="">`:`<span>${esc(emoji)}</span>`}<b>${formatCount(count)}</b></button>`}).join("")}${admin?`<button class="comment-edit" data-edit-comment="${esc(post.id)}|${esc(c.id)}">edit</button><button class="comment-edit" data-delete-comment="${esc(post.id)}|${esc(c.id)}">delete</button>`:""}</div></div></div>`}).join("")}
-  ${!postSettings.commentsEnabled?`<div class="comment-compose"><input placeholder="Comments are turned off for this post" disabled></div>`:admin?`<div class="comment-compose"><input id="comment-${esc(post.id)}" placeholder="Write a comment as @${esc(profile(activeProfileId).username)}…"><button class="tiny-send" data-comment="${esc(post.id)}">SEND</button></div>`:`<div class="comment-compose"><input placeholder="Spectator view · comments are read-only" disabled></div>`}
+  ${!postSettings.commentsEnabled?`<div class="comment-compose"><input placeholder="Comments are turned off for this post" disabled></div>`:admin?`<div class="comment-compose"><input id="comment-${esc(post.id)}" placeholder="Write a comment as @${esc(profile(activeProfileId).username)}…"><button class="tiny-send" data-comment="${esc(post.id)}">SEND</button></div>`:`<div class="comment-compose"><input placeholder="Spectator view · comments are read-only. An order to chat. You need a Account to login, Join email us to join in the vibe." disabled></div>`}
   </div></article>`;
  }).join("");
  setupPostVideos();

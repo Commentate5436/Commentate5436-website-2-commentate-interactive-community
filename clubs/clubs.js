@@ -2,10 +2,10 @@ const clubAssets = (file) => `clubs%20png/${file.split("/").map(encodeURICompone
 
 export default [
   {
-    id: "harnsoi-kinzo",
-    name: "Harnsoi Kinzo",
-    background: clubAssets("Harnsoi_Kinzo  backgrouund.gif"),
-    avatar: clubAssets("Harnsoi_Kinzo pfp.gif"),
+    id: "sorowanai",
+    name: "Sorowanai",
+    background: clubAssets("Sorowanai background.webp"),
+    avatar: clubAssets("Sorowanai pfp.webp"),
     verified: true,
     members: 12451,
     following: 0,

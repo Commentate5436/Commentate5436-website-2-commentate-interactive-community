@@ -1,14 +1,14 @@
 // GUEST PROFILE — ghost login.
 export default {
-  id: "pacificus-ataraxia",
-  username: "Pacificus_ataraxia",
-  displayName: "Pacificus ataraxia",
-  avatar: "assets/Pacificus ataraxia.webp",
-  profileBackground: "assets/Pacificus ataraxia Banner.webp",
-  bio: "This account Is a ghost Login",
-  badge: "Ghost-login",
+  id: "sorowanai",
+  username: "sorowanai",
+  displayName: "Sorowanai",
+  avatar: "clubs png/Sorowanai pfp.webp",
+  profileBackground: "clubs png/Sorowanai background.webp",
+  bio: "To fulfill what is hungry, to quench what is thirsty, to warm what is cold, to cool what is hot, to heal what is sick, to comfort what is sad, to protect what is weak, to guide what is lost, to teach what is ignorant, to love what is lonely.",
+  badge: "Company",
   badgeImage: "",
-  verified: false,
+  verified: true,
   verifiedImage: "Badges/verified.png",
   
   // Member badges: replace an id or image path to display a badge next to verified.
@@ -30,7 +30,8 @@ export default {
   canEditOwn: false,
   maxPosts: 10,
   maxComments: 10,
-  followers: 10,
+  followers: 12451,
+  following: 6,
   profileCardEffects: { moonydays: false, festiveBatHood: false },
   usernameEffect: { enabled: true, badgeOfHonor: true, colors: ["#ff3158", "#101116", "#ffffff"] }
 };
