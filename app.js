@@ -626,6 +626,53 @@ $("#repeatTrack").onclick=()=>{
 };
 loadTrack(0);
 const player=$("#musicPlayer"),head=player.querySelector(".player-head");let drag=null;head.addEventListener("pointerdown",e=>{if(e.target.tagName==="BUTTON")return;let r=player.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};head.setPointerCapture(e.pointerId)});head.addEventListener("pointermove",e=>{if(!drag)return;player.style.left=(e.clientX-drag.x)+"px";player.style.top=(e.clientY-drag.y)+"px";player.style.right="auto";player.style.bottom="auto"});head.addEventListener("pointerup",()=>drag=null);
+
+const DEVICE_STORAGE_KEY="commentateDeviceLayout";
+function detectDeviceLayout(){
+ const width=window.innerWidth;
+ if(width<=700||navigator.userAgent.toLowerCase().includes("mobi"))return "phone";
+ if(width<=1050)return "tablet";
+ return "desktop";
+}
+function applyDeviceLayout(device,showReset=false){
+ document.body.dataset.device=device;
+ const names={phone:"Phone",tablet:"Tablet",desktop:"Desktop"};
+ if(showReset){
+  toast(`${names[device]||"Selected"} layout saved.`);
+ }
+}
+function openDeviceSetup(){
+ if(document.getElementById("deviceSetup"))return;
+ const backdrop=document.createElement("div");
+ backdrop.id="deviceSetup";
+ backdrop.className="device-setup-backdrop";
+ backdrop.innerHTML=`
+  <section class="device-setup" role="dialog" aria-modal="true" aria-labelledby="deviceSetupTitle">
+   <div class="device-setup-kicker">WELCOME TO COMMENTATE</div>
+   <h2 id="deviceSetupTitle">What device are you using?</h2>
+   <p>Choose a layout for this device. We can reload the page and adjust the sidebar, feed and controls automatically.</p>
+   <div class="device-options">
+    <button class="device-option" type="button" data-device-choice="phone"><span class="device-option-icon" aria-hidden="true">▯</span><b>Phone</b><small>Compact one-column layout</small></button>
+    <button class="device-option" type="button" data-device-choice="tablet"><span class="device-option-icon" aria-hidden="true">▭</span><b>Tablet</b><small>Balanced sidebar layout</small></button>
+    <button class="device-option" type="button" data-device-choice="desktop"><span class="device-option-icon" aria-hidden="true">▰</span><b>Desktop</b><small>Full three-column layout</small></button>
+   </div>
+  </section>`;
+ document.body.appendChild(backdrop);
+ backdrop.querySelectorAll("[data-device-choice]").forEach(button=>{
+  button.addEventListener("click",()=>{
+   const device=button.dataset.deviceChoice;
+   localStorage.setItem(DEVICE_STORAGE_KEY,device);
+   applyDeviceLayout(device);
+   window.location.reload();
+  });
+ });
+}
+const savedDeviceLayout=localStorage.getItem(DEVICE_STORAGE_KEY);
+const allowedDeviceLayouts=["phone","tablet","desktop"];
+applyDeviceLayout(allowedDeviceLayouts.includes(savedDeviceLayout)?savedDeviceLayout:detectDeviceLayout());
+if(!allowedDeviceLayouts.includes(savedDeviceLayout)){
+ window.setTimeout(openDeviceSetup,1600);
+}
 render();setTimeout(()=>$("#loader").classList.add("done"),1500);
 persistentPostsReady=loadSavedPosts();
 persistentActivityReady=loadSavedActivity();

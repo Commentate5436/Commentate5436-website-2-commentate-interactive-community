@@ -253,3 +253,59 @@ body:after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;back
  .video-tool,.video-play-toggle{min-height:34px}
 }
 @media(prefers-reduced-motion:reduce){.video-controls,.video-play-toggle,.image-viewer-close{transition:none}.username-effect,.modal.profile-card--moonydays::after,.modal.profile-card--festive-bat::after{animation:none}}
+
+/* First-run device setup and explicit viewport layouts */
+.device-setup-backdrop{position:fixed;inset:0;z-index:2100;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:rgba(5,4,8,.94);backdrop-filter:blur(14px)}
+.device-setup{width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;border:1px solid #663044;border-radius:18px;background:linear-gradient(145deg,#171019,#0e0d13);padding:26px;text-align:center;box-shadow:0 24px 90px #000c,0 0 38px #ff315822}
+.device-setup-kicker{color:#ff8298;font:10px 'DM Mono',monospace;letter-spacing:2px}
+.device-setup h2{margin:12px 0 8px;font-size:clamp(22px,7vw,32px)}
+.device-setup p{max-width:430px;margin:0 auto 18px;color:#b4aab1;font-size:12px;line-height:1.7}
+.device-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.device-option{min-height:118px;border:1px solid #49313a;border-radius:13px;background:#17151b;padding:14px 8px;display:grid;place-items:center;gap:6px;transition:.15s border-color,.15s background,.15s transform,.15s box-shadow}
+.device-option:hover,.device-option:focus-visible{outline:none;border-color:#ff6684;background:#26141d;transform:translateY(-2px);box-shadow:0 10px 24px #ff31581a}
+.device-option-icon{font-size:28px;color:#ff6684}
+.device-option b{font-size:12px}
+.device-option small{color:#978d98;font-size:9px}
+.device-reset-button{display:block;margin:12px auto 0;background:transparent;color:#b39da6;font:9px 'DM Mono',monospace;text-decoration:underline;text-underline-offset:4px}
+
+body[data-device="phone"] .topbar{height:64px;padding:0 12px}
+body[data-device="phone"] .brand{min-width:0;font-size:12px}
+body[data-device="phone"] .brand small{display:none}
+body[data-device="phone"] .top-actions{gap:6px}
+body[data-device="phone"] .top-actions .admin-btn{max-width:82px;padding:9px 8px;font-size:8px}
+body[data-device="phone"] .top-actions #newPost,body[data-device="phone"] .top-actions #accountPost,body[data-device="phone"] .top-actions #accountSwitch{display:none}
+body[data-device="phone"] .layout{display:block;margin:16px auto;padding:0 10px}
+body[data-device="phone"] .sidebar,body[data-device="phone"] .rightbar{display:none}
+body[data-device="phone"] .welcome{padding:8px 2px 18px}
+body[data-device="phone"] .welcome h1{font-size:25px}
+body[data-device="phone"] .welcome p{max-width:220px}
+body[data-device="phone"] .welcome-orb{font-size:34px}
+body[data-device="phone"] .post{padding:12px;border-radius:12px}
+body[data-device="phone"] .post-actions{flex-wrap:wrap;gap:6px}
+body[data-device="phone"] .action{min-height:34px}
+body[data-device="phone"] .comment-content{min-width:0;overflow-wrap:anywhere}
+body[data-device="phone"] .music-player{right:8px;bottom:8px;width:min(245px,calc(100vw - 16px))}
+body[data-device="phone"] .clubs-grid{grid-template-columns:1fr}
+body[data-device="phone"] .profile-hero{align-items:flex-start}
+body[data-device="phone"] .profile-stats{gap:12px}
+body[data-device="phone"] .profile-theme-badge span{display:none}
+body[data-device="phone"] .modal-backdrop{padding:10px}
+body[data-device="phone"] .modal{padding:16px;max-height:calc(100dvh - 20px)}
+
+body[data-device="tablet"] .topbar{padding:0 18px}
+body[data-device="tablet"] .layout{display:grid;grid-template-columns:190px minmax(0,1fr);margin:24px auto;padding:0 18px}
+body[data-device="tablet"] .rightbar{display:none}
+body[data-device="tablet"] .sidebar{top:84px}
+body[data-device="tablet"] .music-player{right:18px;bottom:18px}
+body[data-device="tablet"] .clubs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+body[data-device="desktop"] .layout{display:grid;grid-template-columns:220px minmax(420px,680px) 240px}
+body[data-device="desktop"] .rightbar{display:grid}
+body[data-device="desktop"] .sidebar{display:block}
+
+@media(max-width:700px){
+ .device-setup{padding:20px 14px}
+ .device-options{grid-template-columns:1fr}
+ .device-option{min-height:82px;grid-template-columns:42px 1fr;text-align:left;padding:10px 14px}
+ .device-option-icon{grid-row:1 / span 2}
+}
