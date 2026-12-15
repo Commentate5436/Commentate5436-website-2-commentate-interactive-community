@@ -7,10 +7,10 @@ export default [
     background: clubAssets("Sorowanai background.webp"),
     avatar: clubAssets("Sorowanai pfp.webp"),
     verified: true,
-    members: 12451,
+    members: 893478,
     following: 0,
-    likes: 6,
-    reactions: [{image: "03-30-33-674_512.gif", count: 5674}]
+    likes: 8900,
+    reactions: [{image: "hahayeah.png", count: 679900}]
   },
   {
     id: "hons-family",

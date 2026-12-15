@@ -19,7 +19,7 @@ export default {
     { id: "commentate-admin", name: "commentate-admin", image: "Badges/Commentate_admin.png" },
     { id: "moony-lights", name: "Moony Lights", image: "Badges/MoonyLights.png" },
     { id: "festive-bat-hood", name: "Festive Bat Hood", image: "Badges/FeestiveBatHood.png" },
-    { id: "", name: "", image: "" },
+    { id: "Hons", name: "Hons Member", image: "Badges/Hons.png" },
     { id: "", name: "", image: "" },
     { id: "", name: "", image: "" },
     { id: "", name: "", image: "" },

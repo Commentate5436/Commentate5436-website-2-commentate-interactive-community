@@ -4,6 +4,18 @@
 @media(max-width:1050px){.layout{grid-template-columns:190px minmax(0,1fr)}.rightbar{display:none}}@media(max-width:700px){.topbar{padding:0 14px}.live-dot{display:none}.layout{display:block;margin:18px auto;padding:0 12px}.sidebar{display:none}.welcome h1{font-size:26px}.music-player{right:12px;bottom:12px;width:245px}.post{padding:14px}}
 
 body:after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#08080de8,#09090dc9),url('assets/room-background.gif') center/cover fixed;opacity:.35}
+.awards-event-post{position:relative;overflow:hidden;border-color:#ff3158;background:linear-gradient(145deg,#1a1115 0%,#211015 55%,#121116 100%);box-shadow:0 16px 42px #0007,0 0 30px #ff315838,inset 0 1px rgba(255,255,255,.14)}
+.awards-event-post:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#7e0b27,#ff3158 35%,#fff 50%,#ff3158 65%,#7e0b27);box-shadow:0 0 18px #ff3158,0 0 30px #ff315899}
+.awards-event-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-18px -18px 16px;padding:13px 18px;border-bottom:1px solid #ff3158;background:linear-gradient(100deg,#330711,#17171c 55%,#300711);color:#fff;text-shadow:0 0 8px #fff,0 0 16px #ff3158,0 0 28px #ff315899}
+.awards-event-banner span{position:relative;font:800 13px Manrope,Arial,sans-serif;letter-spacing:1.6px;color:#fff;text-shadow:0 0 8px #fff,0 0 14px #ff3158,0 0 24px #ff3158;background:linear-gradient(90deg,#fff 0%,#ffb1bf 35%,#fff 50%,#ffb1bf 65%,#fff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:awards-neon-shimmer 2.8s linear infinite}
+.awards-event-banner small{font:9px 'DM Mono',monospace;letter-spacing:1.4px;color:#ffdce3;text-shadow:0 0 8px #ff3158}
+.awards-event-post .post-text{padding:16px 18px;border-left:3px solid #ff3158;border-radius:0 8px 8px 0;background:linear-gradient(90deg,#ff315808,transparent);font-size:14px;color:#fff4f6;line-height:1.75}
+@keyframes awards-neon-shimmer{0%{background-position:220% 0}100%{background-position:-220% 0}}
+@media(prefers-reduced-motion:reduce){.awards-event-banner span{animation:none}}
+.awards-event-post .post-actions{border-top-color:#3d3528}
+.awards-event-post .reactions{margin-bottom:4px}
+.awards-event-post .comments{border-top-color:#3d3528}
+@media(max-width:700px){.awards-event-banner{margin:-14px -14px 14px;padding:11px 14px}.awards-event-banner small{display:none}.awards-event-post .post-text{padding:13px 14px}}
 /* Comment emoji reactions: compact, soft chips that match the existing feed UI. */
 .comment-actions{align-items:center;flex-wrap:wrap;gap:5px;margin-top:7px}
 .comment-react,.comment-react-count{background:#211820;border:1px solid #3c2935;color:#e8cbd5;border-radius:14px;padding:3px 7px;font-size:11px;line-height:1.2}
@@ -267,6 +279,11 @@ body:after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;back
 .device-option b{font-size:12px}
 .device-option small{color:#978d98;font-size:9px}
 .device-reset-button{display:block;margin:12px auto 0;background:transparent;color:#b39da6;font:9px 'DM Mono',monospace;text-decoration:underline;text-underline-offset:4px}
+.device-layout-button{color:#bce5ff;border-color:#3d6680;background:#13202b;box-shadow:0 0 10px #168bff22}
+.device-layout-button:hover,.device-layout-button:focus-visible{outline:none;border-color:#72bfff;color:#fff;box-shadow:0 0 16px #168bff55}
+.device-close-button{position:absolute;top:12px;right:12px;width:32px;height:32px;border:1px solid #49313a;border-radius:8px;background:#17151b;color:#b9aab2;font-size:18px;line-height:1}
+.device-close-button:hover,.device-close-button:focus-visible{outline:none;border-color:#ff6684;color:#fff}
+.device-setup{position:relative}
 
 body[data-device="phone"] .topbar{height:64px;padding:0 12px}
 body[data-device="phone"] .brand{min-width:0;font-size:12px}

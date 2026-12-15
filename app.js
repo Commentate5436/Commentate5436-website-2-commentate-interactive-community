@@ -205,7 +205,7 @@ function render(){
   const allComments=post.comments||[];
   const commentLimit=admin?10:postSettings.visibleComments;
   const comments=allComments.slice(Math.max(0,allComments.length-commentLimit));
-  return `<article class="post" data-post="${esc(post.id)}"><div class="post-head">${avatarLink(p)}<div class="post-user"><button class="post-profile-link" type="button" data-profile="${esc(p.id)}"><b>${usernameLabel(p,p.displayName)}</b>${badge(p)}<small>@${usernameLabel(p,p.username)} · ${timeAgo(post.date)}</small></button></div><button class="post-menu" data-edit-post="${esc(post.id)}" title="Edit post">···</button></div>
+  return `<article class="post${post.id === "p-new-years-awards" ? " awards-event-post" : ""}" data-post="${esc(post.id)}">${post.id === "p-new-years-awards" ? `<div class="awards-event-banner" aria-label="New Year's Awards event"><span>🏆 NEW YEAR'S AWARDS</span><small>OFFICIAL COMMUNITY EVENT</small></div>` : ""}<div class="post-head">${avatarLink(p)}<div class="post-user"><button class="post-profile-link" type="button" data-profile="${esc(p.id)}"><b>${usernameLabel(p,p.displayName)}</b>${badge(p)}<small>@${usernameLabel(p,p.username)} · ${timeAgo(post.date)}</small></button></div><button class="post-menu" data-edit-post="${esc(post.id)}" title="Edit post">···</button></div>
   <div class="post-text">${esc(post.text).replace(/\n/g,"<br>")}</div>${media}
   <div class="post-actions"><button class="action ${post.liked?'liked':''}" data-like="${esc(post.id)}">♥ ${formatCount(post.likes)} likes</button><button class="action" data-focus="${esc(post.id)}">↩ ${formatCount((post.comments||[]).length)} comments</button>${postSettings.reactionsEnabled?`<button class="action react-picker-trigger" data-react="${esc(post.id)}" aria-label="Choose a reaction">＋ <span>react</span></button>`:""}${admin?`<button class="action" data-delete="${esc(post.id)}">delete</button>`:""}</div>
   <div class="reactions">${postSettings.reactionsEnabled?Object.entries(post.reactions||{}).map(([e,n])=>{const image=reactionImage(e);return `<button class="react" data-react-existing="${esc(post.id)}|${esc(e)}" aria-label="React with ${image?"image":"emoji"} ${esc(e)}">${image?`<img src="${esc(image)}" alt="">`:`<span>${esc(e)}</span>`}<b>${formatCount(n)}</b></button>`}).join(""):""}</div>
@@ -637,6 +637,11 @@ function detectDeviceLayout(){
 function applyDeviceLayout(device,showReset=false){
  document.body.dataset.device=device;
  const names={phone:"Phone",tablet:"Tablet",desktop:"Desktop"};
+ const deviceButton=$("#deviceLayoutBtn");
+ if(deviceButton){
+  deviceButton.title=`Change device layout (currently ${names[device]||"detected"})`;
+  deviceButton.setAttribute("aria-label",`Change device layout, currently ${names[device]||"detected"}`);
+ }
  if(showReset){
   toast(`${names[device]||"Selected"} layout saved.`);
  }
@@ -648,6 +653,7 @@ function openDeviceSetup(){
  backdrop.className="device-setup-backdrop";
  backdrop.innerHTML=`
   <section class="device-setup" role="dialog" aria-modal="true" aria-labelledby="deviceSetupTitle">
+   <button class="device-close-button" type="button" aria-label="Close device layout chooser">×</button>
    <div class="device-setup-kicker">WELCOME TO COMMENTATE</div>
    <h2 id="deviceSetupTitle">What device are you using?</h2>
    <p>Choose a layout for this device. We can reload the page and adjust the sidebar, feed and controls automatically.</p>
@@ -658,6 +664,10 @@ function openDeviceSetup(){
    </div>
   </section>`;
  document.body.appendChild(backdrop);
+ const close=()=>backdrop.remove();
+ backdrop.querySelector(".device-close-button").addEventListener("click",close);
+ backdrop.addEventListener("click",e=>{if(e.target===backdrop)close();});
+ backdrop.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
  backdrop.querySelectorAll("[data-device-choice]").forEach(button=>{
   button.addEventListener("click",()=>{
    const device=button.dataset.deviceChoice;
@@ -667,6 +677,7 @@ function openDeviceSetup(){
   });
  });
 }
+$("#deviceLayoutBtn").addEventListener("click",openDeviceSetup);
 const savedDeviceLayout=localStorage.getItem(DEVICE_STORAGE_KEY);
 const allowedDeviceLayouts=["phone","tablet","desktop"];
 applyDeviceLayout(allowedDeviceLayouts.includes(savedDeviceLayout)?savedDeviceLayout:detectDeviceLayout());
