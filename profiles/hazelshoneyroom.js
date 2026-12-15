@@ -15,9 +15,9 @@ export default {
   
   // Member badges: replace an id or image path to display a badge next to verified.
   badges: [
+    { id: "you-been-here", name: "You Been Here Long Enough", image: "Badges/You Been Here Long Enough.webp" },
+    { id: "in-your-prime", name: "IN YOU'RE PRIME", image: "Badges/IN YOU'RE PRIME.webp" },
     { id: "pt", name: "PORN-CLUB", image: "Badges/PT!.png" },
-    { id: "", name: "", image: "" },
-    { id: "", name: "", image: "" },
     { id: "", name: "", image: "" },
     { id: "", name: "", image: "" },
     { id: "", name: "", image: "" },

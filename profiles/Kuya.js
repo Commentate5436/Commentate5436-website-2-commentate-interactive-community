@@ -16,14 +16,13 @@ export default {
   
   // Member badges: replace an id or image path to display a badge next to verified.
   badges: [
+    { id: "you-been-here", name: "You Been Here Long Enough", image: "Badges/You Been Here Long Enough.webp" },
+    { id: "in-your-prime", name: "IN YOU'RE PRIME", image: "Badges/IN YOU'RE PRIME.webp" },
+    { id: "ANCIENT", name: "ANCIENT", image: "Badges/ANCIENT.png" },
     { id: "commentate-admin", name: "commentate-admin", image: "Badges/Commentate_admin.png" },
     { id: "moony-lights", name: "Moony Lights", image: "Badges/MoonyLights.png" },
     { id: "festive-bat-hood", name: "Festive Bat Hood", image: "Badges/FeestiveBatHood.png" },
     { id: "Hons", name: "Hons Member", image: "Badges/Hons.png" },
-    { id: "", name: "", image: "" },
-    { id: "", name: "", image: "" },
-    { id: "", name: "", image: "" },
-    { id: "", name: "", image: "" },
     { id: "", name: "", image: "" },
     { id: "", name: "", image: "" },
     { id: "", name: "", image: "" }

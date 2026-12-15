@@ -38,6 +38,7 @@ import Spushhhh from "./profiles/Spushhhh.js";
 import Phantomk from "./profiles/Phantomk.js";
 import donni from "./profiles/donni.js";
 import Porddie from "./profiles/Porddie.js";
+import kLogs from "./profiles/K-LOGS.js";
 
 const VERIFIED_IMAGE = "assets/verified.png";
 
@@ -45,7 +46,7 @@ import {posts as seedPosts, settings} from "./data/content.js";
 import {reactionImages} from "./reacts/reactions.js";
 import clubs from "./clubs/clubs.js";
 
-const profiles = [viewer, morning, pezpez, alex, tades, tozi, deserve, kuya, vamper, geekbar, geenaploy, onesways, noteface, lisvi, advise, grandna, xkj, lovya, noYears, velvetvenom, leinberMens, morbidia, henmaside, moon, connie, sports, flipMoo, pixkurin, linneyConzi, plasx, veilAndVice, anchor, hazelshoneyroom,angel, Spushhhh, Phantomk, donni, Porddie, sorowanai].sort((a,b)=>a.displayName.localeCompare(b.displayName,undefined,{sensitivity:"base"}));
+const profiles = [viewer, morning, pezpez, alex, tades, tozi, deserve, kuya, vamper, geekbar, geenaploy, onesways, noteface, lisvi, advise, grandna, xkj, lovya, noYears, velvetvenom, leinberMens, morbidia, henmaside, moon, connie, sports, flipMoo, pixkurin, linneyConzi, plasx, veilAndVice, anchor, hazelshoneyroom,angel, Spushhhh, Phantomk, donni, Porddie, kLogs, sorowanai].sort((a,b)=>a.displayName.localeCompare(b.displayName,undefined,{sensitivity:"base"}));
 // The music player and admin comment composer use the site owner profile.
 // viewer.js is the configured owner profile for this build.
 const owner = viewer;
@@ -218,8 +219,7 @@ function render(){
  $("#gateUnlock").textContent=admin?"ALL POSTS UNLOCKED":"ENTER ADMIN PIN →";
 }
 function modal(title,body,actions="",className=""){ $("#modalRoot").innerHTML=`<div class="modal-backdrop"><div class="modal ${esc(className)}"><h2>${title}</h2>${body}${actions}</div></div>`;$("#modalRoot").querySelector(".modal-backdrop").addEventListener("click",e=>{if(e.target.classList.contains("modal-backdrop"))closeModal()})}
-function closeModal(){$("#modalRoot").innerHTML=""}
-function badgeModal(name,image,description){
+function closeModal(){$("#modalRoot").innerHTML=""}function badgeModal(name,image,description){
  modal("MEMBER BADGE",`
   <div class="badge-detail">
    <img src="${esc(image)}" alt="${esc(name)}">
@@ -500,9 +500,10 @@ function profileModal(id){
  const effectClass=effects.moonydays?"profile-card--moonydays":effects.festiveBatHood?"profile-card--festive-bat":"";
  const theme=effects.moonydays?{name:"moonydays",image:"Badges/MoonyLights.png"}:effects.festiveBatHood?{name:"festive-bat",image:"Badges/FeestiveBatHood.png"}:null;
  const heroClass=theme?`profile-hero profile-hero--${theme.name}`:"profile-hero";
- const heroStyle=p.profileBackground&&!theme?`style="background-image:linear-gradient(180deg,rgba(10,10,14,.35) 0%,rgba(10,10,14,.85) 100%),url('${esc(p.profileBackground)}');background-size:cover;background-position:center;padding:14px;border-radius:12px"`:"";
+ const bannerTint=/^#[\da-f]{6}$/i.test(p.profileBannerTint||"")?p.profileBannerTint:null;
+ const heroStyle=p.profileBackground&&!theme?`style="background-image:linear-gradient(180deg,${bannerTint?`${esc(bannerTint)}99`:"rgba(10,10,14,.35)"} 0%,${bannerTint?"rgba(45,5,12,.82)":"rgba(10,10,14,.85)"} 100%),url('${esc(p.profileBackground)}');background-size:cover;background-position:center;padding:14px;border-radius:12px"`:"";
  const themeArt=theme?`<img class="profile-card-theme-art" src="${theme.image}" alt="">`:"";
- modal(`<div class="${heroClass}" ${heroStyle}>${themeArt}${avatar(p)}<div><h2 class="profile-card-name">${usernameLabel(p,p.displayName)}</h2><p class="profile-card-handle">@${usernameLabel(p,p.username)} ${badge(p)}</p></div></div>`,`<p>${esc(p.bio)}</p><div class="profile-stats"><span><b>${formatCount(p.followers)}</b> FOLLOWERS</span>${p.following===undefined?"":`<span><b>${formatCount(p.following)}</b> FOLLOWING</span>`}<span><b>${posts.filter(x=>x.profileId===p.id).length}</b> POSTS</span><span><b>${p.artist?"ARTIST":"MEMBER"}</b></span></div><p>${p.artist?`♫ ${esc(p.musicName)}`:"Not listed as an artist."}</p><p>Profile ID: <code>${esc(p.id)}</code></p>`,`<div class="modal-actions"><button class="secondary-btn" id="copyProfile">COPY PROFILE ID</button><button class="primary-btn" id="closeProfile">CLOSE</button></div>`,effectClass);
+ modal(`<div class="${heroClass}" ${heroStyle}>${themeArt}${avatar(p)}<div><h2 class="profile-card-name">${usernameLabel(p,p.displayName)}</h2><p class="profile-card-handle">@${usernameLabel(p,p.username)} ${badge(p)}</p></div></div>`,`<p>${esc(p.bio)}</p><div class="profile-stats"><span><b>${formatCount(p.followers)}</b> FOLLOWERS</span>${p.following===undefined?"":`<span><b>${formatCount(p.following)}</b> FOLLOWING</span>`}<span><b>${posts.filter(x=>x.profileId===p.id).length}</b> POSTS</span><span><b>${p.artist?"ARTIST":esc(p.role||"MEMBER")}</b></span></div><p>${p.artist?`♫ ${esc(p.musicName)}`:"Not listed as an artist."}</p><p>Profile ID: <code>${esc(p.id)}</code></p>`,`<div class="modal-actions"><button class="secondary-btn" id="copyProfile">COPY PROFILE ID</button><button class="primary-btn" id="closeProfile">CLOSE</button></div>`,effectClass);
  $("#closeProfile").onclick=closeModal;
  $("#copyProfile").onclick=()=>{navigator.clipboard?.writeText(p.id);toast("Profile ID copied.")};
 }

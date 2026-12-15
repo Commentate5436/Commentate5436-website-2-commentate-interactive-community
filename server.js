@@ -267,6 +267,7 @@ async function handleActivityApi(request, response) {
 }
 
 async function handleApi(request, response, pathname) {
+
   if (pathname === "/api/activity") return handleActivityApi(request, response);
   if (pathname !== "/api/posts") return false;
 

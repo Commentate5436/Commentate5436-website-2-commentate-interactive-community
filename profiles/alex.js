@@ -13,7 +13,7 @@ export default {
   
   // Member badges: replace an id or image path to display a badge next to verified.
   badges: [
-    { id: "", name: "", image: "" },
+    { id: "you-been-here", name: "You Been Here Long Enough", image: "Badges/You Been Here Long Enough.webp" },
     { id: "", name: "", image: "" },
     { id: "", name: "", image: "" },
     { id: "", name: "", image: "" },

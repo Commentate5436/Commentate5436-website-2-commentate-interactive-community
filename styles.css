@@ -326,3 +326,4 @@ body[data-device="desktop"] .sidebar{display:block}
  .device-option{min-height:82px;grid-template-columns:42px 1fr;text-align:left;padding:10px 14px}
  .device-option-icon{grid-row:1 / span 2}
 }
+
