@@ -39,6 +39,23 @@ import Phantomk from "./profiles/Phantomk.js";
 import donni from "./profiles/donni.js";
 import Porddie from "./profiles/Porddie.js";
 import kLogs from "./profiles/K-LOGS.js";
+import sunny from "./profiles/sunny.js";
+import spider from "./profiles/spider.js";
+import hennessy from "./profiles/hennessy.js";
+import jasper from "./profiles/jasper.js";
+import dots from "./profiles/dots.js";
+import proxy from "./profiles/proxy.js";
+import bluffin from "./profiles/bluffin.js";
+import ounika from "./profiles/ounika.js";
+import cargolenn from "./profiles/cargolenn.js";
+import cloie from "./profiles/cloie.js";
+import jayden from "./profiles/jayden.js";
+import naProfile from "./profiles/na.js";
+import peach from "./profiles/peach.js";
+import sno from "./profiles/sno.js";
+import savior from "./profiles/savior.js";
+import trapdoor from "./profiles/trapdoor.js";
+import avobrozn from "./profiles/avobrozn.js";
 
 const VERIFIED_IMAGE = "assets/verified.png";
 
@@ -46,7 +63,7 @@ import {posts as seedPosts, settings} from "./data/content.js";
 import {reactionImages} from "./reacts/reactions.js";
 import clubs from "./clubs/clubs.js";
 
-const profiles = [viewer, morning, pezpez, alex, tades, tozi, deserve, kuya, vamper, geekbar, geenaploy, onesways, noteface, lisvi, advise, grandna, xkj, lovya, noYears, velvetvenom, leinberMens, morbidia, henmaside, moon, connie, sports, flipMoo, pixkurin, linneyConzi, plasx, veilAndVice, anchor, hazelshoneyroom,angel, Spushhhh, Phantomk, donni, Porddie, kLogs, sorowanai].sort((a,b)=>a.displayName.localeCompare(b.displayName,undefined,{sensitivity:"base"}));
+const profiles = [viewer, morning, pezpez, alex, tades, tozi, deserve, kuya, vamper, geekbar, geenaploy, onesways, noteface, lisvi, advise, grandna, xkj, lovya, noYears, velvetvenom, leinberMens, morbidia, henmaside, moon, connie, sports, flipMoo, pixkurin, linneyConzi, plasx, veilAndVice, anchor, hazelshoneyroom, angel, Spushhhh, Phantomk, donni, Porddie, kLogs, sorowanai, sunny, spider, hennessy, jasper, dots, proxy, bluffin, ounika, cargolenn, cloie, jayden, naProfile, peach, sno, savior, trapdoor, avobrozn].sort((a,b)=>a.displayName.localeCompare(b.displayName,undefined,{sensitivity:"base"}));
 // The music player and admin comment composer use the site owner profile.
 // viewer.js is the configured owner profile for this build.
 const owner = viewer;
@@ -126,7 +143,7 @@ const badge = p => {
  }
  return badges.length?`<span class="profile-badges">${badges.join("")}</span>`:"";
 };
-function timeAgo(d){let n=Math.max(0,Math.floor((Date.now()-new Date(d).getTime())/60000));return n<1?"just now":n<60?`${n}m ago`:n<1440?`${Math.floor(n/60)}h ago`:`${Math.floor(n/1440)}d ago`}
+function postAgeLabel(index){return index===0?"NEW!":"Made awhile ago."}
 function setupPostVideos(){
  $("#feed").querySelectorAll(".post-video-player").forEach(player=>{
   const video=player.querySelector("video");
@@ -199,14 +216,14 @@ function setupPostVideos(){
 function render(){
  const feed=$("#feed"); const shown=posts.slice(0,visiblePosts);
  $("#postCount").textContent=posts.length;$("#statPosts").textContent=posts.length;$("#statProfiles").textContent=profiles.length;
- feed.innerHTML=shown.map(post=>{
+ feed.innerHTML=shown.map((post,index)=>{
   const p=profile(post.profileId);
   const media=post.image?`<button class="image-viewer-trigger post-image-trigger" type="button" data-image-viewer="${esc(post.image)}" aria-label="View full post image"><img class="post-media" src="${esc(post.image)}" alt="Post image"></button>`:post.video?`<div class="post-video-player"><video class="post-media" src="${esc(post.video)}" playsinline preload="metadata"></video><div class="video-controls"><button class="video-play-toggle" type="button" aria-label="Play video" aria-pressed="false">▶</button><div class="video-progress"><input class="video-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek video"><span class="video-progress-star" aria-hidden="true">★</span></div><span class="video-time">0:00 / 0:00</span><button class="video-tool video-rewind" type="button" title="Rewind 10 seconds" aria-label="Rewind 10 seconds">↶10</button><button class="video-tool video-stop" type="button" title="Stop and reset video" aria-label="Stop and reset video">■</button><label class="video-speed-label">SPEED<select class="video-speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><button class="video-tool video-fullscreen" type="button" title="Toggle fullscreen" aria-label="Toggle fullscreen">⛶</button></div><div class="video-end-star" aria-hidden="true">✦</div></div>`:"";
   const postSettings={visibleComments:settings.initialVisibleComments,commentsEnabled:true,reactionsEnabled:true,...(post.settings||{})};
   const allComments=post.comments||[];
   const commentLimit=admin?10:postSettings.visibleComments;
   const comments=allComments.slice(Math.max(0,allComments.length-commentLimit));
-  return `<article class="post${post.id === "p-new-years-awards" ? " awards-event-post" : ""}" data-post="${esc(post.id)}">${post.id === "p-new-years-awards" ? `<div class="awards-event-banner" aria-label="New Year's Awards event"><span>🏆 NEW YEAR'S AWARDS</span><small>OFFICIAL COMMUNITY EVENT</small></div>` : ""}<div class="post-head">${avatarLink(p)}<div class="post-user"><button class="post-profile-link" type="button" data-profile="${esc(p.id)}"><b>${usernameLabel(p,p.displayName)}</b>${badge(p)}<small>@${usernameLabel(p,p.username)} · ${timeAgo(post.date)}</small></button></div><button class="post-menu" data-edit-post="${esc(post.id)}" title="Edit post">···</button></div>
+  return `<article class="post${post.id === "p-new-years-awards" ? " awards-event-post" : ""}" data-post="${esc(post.id)}">${post.id === "p-new-years-awards" ? `<div class="awards-event-banner" aria-label="New Year's Awards event"><span>🏆 NEW YEAR'S AWARDS</span><small>OFFICIAL COMMUNITY EVENT</small></div>` : ""}<div class="post-head">${avatarLink(p)}<div class="post-user"><button class="post-profile-link" type="button" data-profile="${esc(p.id)}"><b>${usernameLabel(p,p.displayName)}</b>${badge(p)}<small>@${usernameLabel(p,p.username)} · ${postAgeLabel(index)}</small></button></div><button class="post-menu" data-edit-post="${esc(post.id)}" title="Edit post">···</button></div>
   <div class="post-text">${esc(post.text).replace(/\n/g,"<br>")}</div>${media}
   <div class="post-actions"><button class="action ${post.liked?'liked':''}" data-like="${esc(post.id)}">♥ ${formatCount(post.likes)} likes</button><button class="action" data-focus="${esc(post.id)}">↩ ${formatCount((post.comments||[]).length)} comments</button>${postSettings.reactionsEnabled?`<button class="action react-picker-trigger" data-react="${esc(post.id)}" aria-label="Choose a reaction">＋ <span>react</span></button>`:""}${admin?`<button class="action" data-delete="${esc(post.id)}">delete</button>`:""}</div>
   <div class="reactions">${postSettings.reactionsEnabled?Object.entries(post.reactions||{}).map(([e,n])=>{const image=reactionImage(e);return `<button class="react" data-react-existing="${esc(post.id)}|${esc(e)}" aria-label="React with ${image?"image":"emoji"} ${esc(e)}">${image?`<img src="${esc(image)}" alt="">`:`<span>${esc(e)}</span>`}<b>${formatCount(n)}</b></button>`}).join(""):""}</div>

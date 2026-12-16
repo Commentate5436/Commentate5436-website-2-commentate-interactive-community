@@ -1,7 +1,7 @@
 (() => {
   const defaultVibe = {
     name: "FESTIVAL EVENT",
-    color: "#d8dfff"
+    color: "rgb(255, 0, 0)"
   };
 
   function applyVibe(name = defaultVibe.name, color = defaultVibe.color) {
