@@ -18,7 +18,8 @@ Edit `profiles/viewer.js` or `profiles/morning.js`. Each file has clearly separa
 - `profileBackground`: optional image URL or path, such as `assets/my-profile-bg.jpg`.
 - `badge` and `badgeImage`: badge text and icon shown beside the account name and on its comments. Set `badge: ""` to hide it. Set `verified: true` to show the verification image from `assets/verified.png`.
 - `musicName`: the artist / music owner label used by the music player.
-- `usernameEffect`: set `enabled: true` to animate the username through the listed color shades. It is disabled on every account by default.
+- `usernameEffect`: set `enabled: true` to animate the username through the listed color shades.
+- `presence`: use `"random"` for occasional online/offline changes, `"online"` to stay online, or `"offline"` to stay offline. The floating People Online panel lists every registered account with its badges.
 
 ### Vibe color
 Edit the `name` and `color` values at the top of `vibe.js` to change the site's Vibe. The script applies it automatically when the page loads; there is no website setting or extra button. For an immediate change in the browser console, call `applyVibe("NEON BLUE", "#168bff")` with your own name and 3- or 6-digit hex color.
@@ -43,7 +44,8 @@ At the bottom of `data/content.js`, change the default feed limits, admin PIN, s
 
 ## Spectator and admin access
 - Visitors have no account and are spectators: they can view the feed and profiles but cannot post or comment.
-- The People navigation option is locked until admin access is unlocked.
+- Select People Online below Clubs, or use the people icon in the top bar, to open the draggable, resizable account roster.
+- To add an account, duplicate a profile file, then add its import and profile entry near the top of `app.js`.
 - After unlocking admin access, use the rotating-arrow button beside the star to choose an account. The star posts as that account, and new comments use it too; the plus button still posts as the site owner.
 - Admin PIN: `723X`.
 

@@ -38,5 +38,6 @@ export default {
   maxComments: 10,
   followers: 0,
   profileCardEffects: { moonydays: false, festiveBatHood: false },
+  presence: "random",
   usernameEffect: { enabled: true, badgeOfHonor: false, duration: 2.4, colors: ["#ff9e55", "#101116", "#ffffff"] }
 };

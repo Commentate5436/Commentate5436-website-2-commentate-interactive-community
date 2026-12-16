@@ -67,6 +67,10 @@ const profiles = [viewer, morning, pezpez, alex, tades, tozi, deserve, kuya, vam
 // The music player and admin comment composer use the site owner profile.
 // viewer.js is the configured owner profile for this build.
 const owner = viewer;
+const presenceState = new Map(profiles.map(person => [
+  person.id,
+  person.presence === "online" ? true : person.presence === "offline" ? false : Math.random() > 0.38
+]));
 
 
 
@@ -143,6 +147,24 @@ const badge = p => {
  }
  return badges.length?`<span class="profile-badges">${badges.join("")}</span>`:"";
 };
+function renderOnlinePeople(){
+ const list=$("#onlineList");
+ if(!list)return;
+ const onlineTotal=profiles.filter(person=>presenceState.get(person.id)).length;
+ $("#onlineCount").textContent=String(onlineTotal);
+ $("#onlineSummary").textContent=`${onlineTotal} online · ${profiles.length} accounts`;
+ list.innerHTML=profiles.map(person=>{
+  const isOnline=presenceState.get(person.id)===true;
+  return `<article class="online-person${isOnline?"":" is-offline"}">
+   <button class="online-person-main" type="button" data-profile="${esc(person.id)}" aria-label="View ${esc(person.displayName)} profile, ${isOnline?"online":"offline"}">
+    <img class="online-avatar" src="${esc(person.avatar)}" alt="">
+    <span class="online-person-names"><b>${usernameLabel(person,person.displayName)}</b><small>@${usernameLabel(person,person.username)}</small></span>
+    <span class="online-presence"><i></i>${isOnline?"ONLINE":"OFFLINE"}</span>
+   </button>
+   <div class="online-person-badges">${badge(person)}</div>
+  </article>`;
+ }).join("");
+}
 function postAgeLabel(index){return index===0?"NEW!":"Made awhile ago."}
 function setupPostVideos(){
  $("#feed").querySelectorAll(".post-video-player").forEach(player=>{
@@ -232,6 +254,7 @@ function render(){
   </div></article>`;
  }).join("");
  setupPostVideos();
+ renderOnlinePeople();
  $("#feedGate").classList.toggle("hidden",visiblePosts>=posts.length);
  $("#gateUnlock").textContent=admin?"ALL POSTS UNLOCKED":"ENTER ADMIN PIN →";
 }
@@ -525,33 +548,53 @@ function profileModal(id){
  $("#copyProfile").onclick=()=>{navigator.clipboard?.writeText(p.id);toast("Profile ID copied.")};
 }
 $("#adminBtn").onclick=askPin;$("#gateUnlock").onclick=askPin;$("#openUpdates").onclick=()=>modal("WHAT'S NEW — COMMENTATE",`<p><b>01 / The feed is alive.</b><br>Newest posts appear first. The public view starts with two posts.</p><p><b>02 / Community profiles.</b><br>Tap a username or avatar to open a profile card.</p><p><b>03 / Admin controls.</b><br>Use the admin key to unlock older posts, create posts and add comments.</p><p><b>04 / Music corner.</b><br>Drag the player by its title bar and resize from the bottom-right corner.</p>`,`<div class="modal-actions"><button class="primary-btn" id="closeProfile">LET'S GO</button></div>`);$("#modalRoot").addEventListener("click",e=>{if(e.target.id==="closeProfile")closeModal()});
-$("#peopleNav").onclick = () => {
-  showView("feed");
-  // Set peopleRequiresAdmin to true/false in data/content.js.
-  if (settings.peopleRequiresAdmin && !admin) {
-    askPin();
-    return;
-  }
-
-  const peopleList = profiles.map(person => `
-    <p>
-      <button class="action" data-profile="${esc(person.id)}">
-        ${usernameLabel(person,person.displayName)} · @${usernameLabel(person,person.username)}
-        ${person.verified ? "✓" : ""}
-      </button>
-    </p>
-  `).join("");
-
-  modal(
-    "PEOPLE",
-    peopleList,
-    `<div class="modal-actions">
-      <button class="primary-btn" id="closeProfile">CLOSE</button>
-    </div>`
-  );
-
-  $("#closeProfile").onclick = closeModal;
+function setPeoplePanelOpen(open){
+ const panel=$("#onlinePanel");
+ panel.classList.toggle("hidden",!open);
+ panel.setAttribute("aria-hidden",String(!open));
+ $("#peopleToggle").setAttribute("aria-expanded",String(open));
+ renderOnlinePeople();
+}
+function togglePeoplePanel(){setPeoplePanelOpen($("#onlinePanel").classList.contains("hidden"))}
+$("#peopleNav").onclick=()=>{
+ if(settings.peopleRequiresAdmin&&!admin)return askPin();
+ togglePeoplePanel();
 };
+$("#peopleToggle").onclick=togglePeoplePanel;
+$("#onlineClose").onclick=()=>setPeoplePanelOpen(false);
+$("#onlineMinimize").onclick=()=>{
+ const minimized=$("#onlinePanel").classList.toggle("minimized");
+ $("#onlineMinimize").textContent=minimized?"+":"−";
+ $("#onlineMinimize").title=minimized?"Restore people panel":"Minimize people panel";
+ $("#onlineMinimize").setAttribute("aria-label",$("#onlineMinimize").title);
+};
+const peoplePanel=$("#onlinePanel"),peoplePanelHead=$("#onlinePanelHead");
+let peoplePanelDrag=null;
+peoplePanelHead.addEventListener("pointerdown",event=>{
+ if(event.target.closest("button"))return;
+ const rect=peoplePanel.getBoundingClientRect();
+ peoplePanelDrag={x:event.clientX-rect.left,y:event.clientY-rect.top};
+ peoplePanelHead.setPointerCapture(event.pointerId);
+});
+peoplePanelHead.addEventListener("pointermove",event=>{
+ if(!peoplePanelDrag)return;
+ const left=Math.max(0,Math.min(window.innerWidth-peoplePanel.offsetWidth,event.clientX-peoplePanelDrag.x));
+ const top=Math.max(0,Math.min(window.innerHeight-peoplePanel.offsetHeight,event.clientY-peoplePanelDrag.y));
+ peoplePanel.style.left=`${left}px`;
+ peoplePanel.style.top=`${top}px`;
+ peoplePanel.style.right="auto";
+ peoplePanel.style.bottom="auto";
+});
+peoplePanelHead.addEventListener("pointerup",()=>{peoplePanelDrag=null});
+function cycleRandomPresence(){
+ const randomProfiles=profiles.filter(person=>!(["online","offline"].includes(person.presence)));
+ if(randomProfiles.length){
+  const person=randomProfiles[Math.floor(Math.random()*randomProfiles.length)];
+  presenceState.set(person.id,!presenceState.get(person.id));
+  renderOnlinePeople();
+ }
+ window.setTimeout(cycleRandomPresence,18000+Math.random()*18000);
+}
 $("#clubsNav").onclick=()=>{
  showView("clubs");
  renderClubs();
@@ -702,7 +745,7 @@ applyDeviceLayout(allowedDeviceLayouts.includes(savedDeviceLayout)?savedDeviceLa
 if(!allowedDeviceLayouts.includes(savedDeviceLayout)){
  window.setTimeout(openDeviceSetup,1600);
 }
-render();setTimeout(()=>$("#loader").classList.add("done"),1500);
+render();cycleRandomPresence();setTimeout(()=>$("#loader").classList.add("done"),1500);
 persistentPostsReady=loadSavedPosts();
 persistentActivityReady=loadSavedActivity();
 
