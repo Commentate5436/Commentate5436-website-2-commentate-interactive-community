@@ -2,6 +2,48 @@
 // Put newest posts first. Use an image/video path inside assets/ or memes/, or leave it blank.
 export const posts = [
   {
+    id: "p-k-logs-new-years-war",
+    profileId: "k-logs",
+    text: `IGHT. WE GIVEN THEM OUT.
+
+Thank ya'll all for joining this side and happy new years and XMAS to you all fr. Team commentate for this new years war fr.`,
+    date: "2026-12-15T18:30:00.000Z",
+    image: "",
+    video: "",
+    likes: 0,
+    reactions: {
+      "No copy.gif": 48600,
+      "ASSHOLE.webp": 32100,
+      "wowwiieee.webp": 27400,
+      "Nod.gif": 18900,
+      "🥂": 15500,
+      "3918-wowza.webp": 14800,
+      "3958-woah.webp": 13700,
+      "4388-takingoffclownwig.webp": 12900,
+      "Ahhh..jpg": 11200,
+      "Biggahh ears.webp": 9800,
+      "DUHHH.jpg": 9300,
+      "Emote56.jpg": 8700,
+      "Fatty.gif": 7900,
+      "GIMMIE TS.webp": 7300,
+      "Loading.webp": 6800,
+      "Locked in.gif": 6400,
+      "Nod.jpg": 5900,
+      "Shame.webp": 5400,
+      "Vodka dance.webp": 5100,
+      "baki-crying.gif": 4700,
+      "catdance.gif": 4300,
+      "smooch.webp": 3900,
+      "terror.webp": 3600,
+      "yesmommy.webp": 3300
+    },
+    settings: { visibleComments: 20, commentsEnabled: true, reactionsEnabled: true },
+    comments: [
+      { id: "klogs-war-c1", profileId: "kuya", text: "welp rip to XSSML", image: "", likes: 0, reactions: {} },
+      { id: "klogs-war-c2", profileId: "k-logs", text: "Yep it gotta stop somehow", image: "", likes: 0, reactions: {} }
+    ]
+  },
+  {
     id: "p-new-years-awards",
     profileId: "viewer",
     text: `🎉 The New Year's Awards are back! 🎉

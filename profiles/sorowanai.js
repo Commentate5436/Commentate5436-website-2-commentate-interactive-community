@@ -15,7 +15,7 @@ export default {
   badges: [
     { id: "you-been-here", name: "You Been Here Long Enough", image: "Badges/You Been Here Long Enough.webp" },
     { id: "in-your-prime", name: "IN YOU'RE PRIME", image: "Badges/IN YOU'RE PRIME.webp" },
-    { id: "", name: "", image: "" },
+    { id: "ANCIENT", name: "ANCIENT", image: "Badges/ANCIENT.png" },
     { id: "", name: "", image: "" },
     { id: "", name: "", image: "" },
     { id: "", name: "", image: "" },
