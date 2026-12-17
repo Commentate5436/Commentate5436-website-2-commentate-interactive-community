@@ -32,6 +32,6 @@ export default {
   maxComments: 10,
   followers: 1349000,
   profileCardEffects: { moonydays: false, festiveBatHood: false },
-  presence: "random",
+  presence: "offline",
   usernameEffect: { enabled: false, colors: ["#ff3158", "#101116", "#ffffff"] }
 };

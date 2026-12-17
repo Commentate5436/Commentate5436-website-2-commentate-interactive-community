@@ -33,6 +33,6 @@ export default {
   followers: 12451,
   following: 6,
   profileCardEffects: { moonydays: false, festiveBatHood: false },
-  presence: "random",
+  presence: "offline",
   usernameEffect: { enabled: true, badgeOfHonor: true, colors: ["#ff3158", "#101116", "#ffffff"] }
 };

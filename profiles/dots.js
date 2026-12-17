@@ -4,7 +4,7 @@ export default {
   id: "dots",
   username: ".'s",
   displayName: ".'s",
-  avatar: "Profiles/.'s.webp",
+  avatar: "Profiles/dots.webp",
   profileBackground: "",
   bio: "",
 

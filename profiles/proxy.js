@@ -4,7 +4,7 @@ export default {
   id: "proxy",
   username: ".proxy.",
   displayName: "Proxy",
-  avatar: "Profiles/.proxy..webp",
+  avatar: "Profiles/proxy.webp",
   profileBackground: "",
   bio: "",
 
