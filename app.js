@@ -56,6 +56,7 @@ import sno from "./profiles/sno.js";
 import savior from "./profiles/savior.js";
 import trapdoor from "./profiles/trapdoor.js";
 import avobrozn from "./profiles/avobrozn.js";
+import newAccounts from "./profiles/newAccounts.js";
 
 const VERIFIED_IMAGE = "assets/verified.png";
 
@@ -63,7 +64,7 @@ import {posts as seedPosts, settings} from "./data/content.js";
 import {reactionImages} from "./reacts/reactions.js";
 import clubs from "./clubs/clubs.js";
 
-const profiles = [viewer, morning, pezpez, alex, tades, tozi, deserve, kuya, vamper, geekbar, geenaploy, onesways, noteface, lisvi, advise, grandna, xkj, lovya, noYears, velvetvenom, leinberMens, morbidia, henmaside, moon, connie, sports, flipMoo, pixkurin, linneyConzi, plasx, veilAndVice, anchor, hazelshoneyroom, angel, Spushhhh, Phantomk, donni, Porddie, kLogs, sorowanai, sunny, spider, hennessy, jasper, dots, proxy, bluffin, ounika, cargolenn, cloie, jayden, naProfile, peach, sno, savior, trapdoor, avobrozn].sort((a,b)=>a.displayName.localeCompare(b.displayName,undefined,{sensitivity:"base"}));
+const profiles = [viewer, morning, pezpez, alex, tades, tozi, deserve, kuya, vamper, geekbar, geenaploy, onesways, noteface, lisvi, advise, grandna, xkj, lovya, noYears, velvetvenom, leinberMens, morbidia, henmaside, moon, connie, sports, flipMoo, pixkurin, linneyConzi, plasx, veilAndVice, anchor, hazelshoneyroom, angel, Spushhhh, Phantomk, donni, Porddie, kLogs, sorowanai, sunny, spider, hennessy, jasper, dots, proxy, bluffin, ounika, cargolenn, cloie, jayden, naProfile, peach, sno, savior, trapdoor, avobrozn, ...newAccounts].sort((a,b)=>a.displayName.localeCompare(b.displayName,undefined,{sensitivity:"base"}));
 // The music player and admin comment composer use the site owner profile.
 // viewer.js is the configured owner profile for this build.
 const owner = viewer;
