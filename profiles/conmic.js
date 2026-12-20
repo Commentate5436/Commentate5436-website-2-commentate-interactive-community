@@ -15,7 +15,7 @@ export default {
     { id: "you-been-here", name: "You Been Here Long Enough", image: "Badges/You Been Here Long Enough.webp" },
     { id: "in-your-prime", name: "IN YOU'RE PRIME", image: "Badges/IN YOU'RE PRIME.webp" },
     { id: "ANCIENT", name: "ANCIENT", image: "Badges/ANCIENT.png" },
-    { id: "Angelic-light", name: "Alngelics first light", image: "Badges/Angelics-light-badge.png" },
+    { id: "Angelic-light", name: "Angelic's First Light", image: "Badges/Angelics-light-badge.png" },
     { id: "", name: "", image: "" },
     { id: "", name: "", image: "" },
     { id: "", name: "", image: "" },
@@ -30,7 +30,7 @@ export default {
   maxPosts: 10,
   maxComments: 10,
   followers: 2367,
-  profileCardEffects: { moonydays: false, festiveBatHood: false, angelicLight: true },
+  profileCardEffects: { moonydays: false, festiveBatHood: false, angelicLight: true, deadRose: false },
   presence: "random",
   usernameEffect: { enabled: false, colors: ["#ff3158", "#101116", "#ffffff"] }
 };
