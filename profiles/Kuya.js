@@ -23,7 +23,7 @@ export default {
     { id: "moony-lights", name: "Moony Lights", image: "Badges/MoonyLights.png" },
     { id: "festive-bat-hood", name: "Festive Bat Hood", image: "Badges/FeestiveBatHood.png" },
     { id: "Hons", name: "Hons Member", image: "Badges/Hons.png" },
-    { id: "", name: "", image: "" },
+    { id: "licensed", name: "Licensed Venter", image: "VFX/Correct.png" },
     { id: "", name: "", image: "" },
     { id: "", name: "", image: "" }
   ],
@@ -38,7 +38,7 @@ export default {
   maxPosts: 10,
   maxComments: 10,
   followers: 7890,
-  profileCardEffects: { moonydays: false, festiveBatHood: false, angelicLight: false, deadRose: false },
+  profileCardEffects: { moonydays: false, festiveBatHood: false, angelicLight: false },
   presence: "online",
   usernameEffect: { enabled: true, badgeOfHonor: false, colors: ["#4c6dff", "#101116", "#ffffff"] }
 };

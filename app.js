@@ -539,41 +539,37 @@ function clubModal(id){
 function profileModal(id){
  let p=profile(id);
  const effects=p.profileCardEffects||{};
- const effectClass=effects.deadRose?"profile-card--dead-rose":effects.angelicLight?"profile-card--angelic-light":effects.moonydays?"profile-card--moonydays":effects.festiveBatHood?"profile-card--festive-bat":"";
- const theme=effects.deadRose?{name:"dead-rose"}:effects.angelicLight?{name:"angelic-light"}:effects.moonydays?{name:"moonydays",image:"Badges/MoonyLights.png"}:effects.festiveBatHood?{name:"festive-bat",image:"Badges/FeestiveBatHood.png"}:null;
+ const effectClass=effects.angelicLight?"profile-card--angelic-light":effects.moonydays?"profile-card--moonydays":effects.festiveBatHood?"profile-card--festive-bat":"";
+ const theme=effects.angelicLight?{name:"angelic-light"}:effects.moonydays?{name:"moonydays",image:"Badges/MoonyLights.png"}:effects.festiveBatHood?{name:"festive-bat",image:"Badges/FeestiveBatHood.png"}:null;
  const heroClass=theme?`profile-hero profile-hero--${theme.name}`:"profile-hero";
  const bannerTint=/^#[\da-f]{6}$/i.test(p.profileBannerTint||"")?p.profileBannerTint:null;
- const heroStyle=p.profileBackground&&(!theme||effects.angelicLight||effects.deadRose)?`style="background-image:linear-gradient(180deg,${bannerTint?`${esc(bannerTint)}99`:"rgba(10,10,14,.35)"} 0%,${bannerTint?"rgba(45,5,12,.82)":"rgba(10,10,14,.85)"} 100%),url('${esc(p.profileBackground)}');background-size:cover;background-position:center;padding:14px;border-radius:12px"`:"";
+ const heroStyle=p.profileBackground&&(!theme||effects.angelicLight)?`style="background-image:linear-gradient(180deg,${bannerTint?`${esc(bannerTint)}99`:"rgba(10,10,14,.35)"} 0%,${bannerTint?"rgba(45,5,12,.82)":"rgba(10,10,14,.85)"} 100%),url('${esc(p.profileBackground)}');background-size:cover;background-position:center;padding:14px;border-radius:12px"`:"";
  const themeArt=theme&&theme.image?`<img class="profile-card-theme-art" src="${theme.image}" alt="">`:"";
  const angelicProfileDec=effects.angelicLight?`<img class="profile-card-angelic-profile-dec" src="VFX/Angelics-light-profile-dec.png" alt="">`:"";
- const deadRoseProfileDec=effects.deadRose?`<img class="profile-card-dead-rose-profile-dec" src="VFX/Dead-rose-profile.png" alt="">`:"";
- modal(`<div class="${heroClass}" ${heroStyle}>${themeArt}${angelicProfileDec}${deadRoseProfileDec}${avatar(p)}<div><h2 class="profile-card-name">${usernameLabel(p,p.displayName)}</h2><p class="profile-card-handle">@${usernameLabel(p,p.username)} ${badge(p)}</p></div></div>`,`<p>${esc(p.bio)}</p><div class="profile-stats"><span><b>${formatCount(p.followers)}</b> FOLLOWERS</span>${p.following===undefined?"":`<span><b>${formatCount(p.following)}</b> FOLLOWING</span>`}<span><b>${posts.filter(x=>x.profileId===p.id).length}</b> POSTS</span><span><b>${p.artist?"ARTIST":esc(p.role||"MEMBER")}</b></span></div><p>${p.artist?`♫ ${esc(p.musicName)}`:"Not listed as an artist."}</p><p>Profile ID: <code>${esc(p.id)}</code></p>`,`<div class="modal-actions"><button class="secondary-btn" id="copyProfile">COPY PROFILE ID</button><button class="primary-btn" id="closeProfile">CLOSE</button></div>`,effectClass);
+ modal(`<div class="${heroClass}" ${heroStyle}>${themeArt}${angelicProfileDec}${avatar(p)}<div><h2 class="profile-card-name">${usernameLabel(p,p.displayName)}</h2><p class="profile-card-handle">@${usernameLabel(p,p.username)} ${badge(p)}</p></div></div>`,`<p>${esc(p.bio)}</p><div class="profile-stats"><span><b>${formatCount(p.followers)}</b> FOLLOWERS</span>${p.following===undefined?"":`<span><b>${formatCount(p.following)}</b> FOLLOWING</span>`}<span><b>${posts.filter(x=>x.profileId===p.id).length}</b> POSTS</span><span><b>${p.artist?"ARTIST":esc(p.role||"MEMBER")}</b></span></div><p>${p.artist?`♫ ${esc(p.musicName)}`:"Not listed as an artist."}</p><p>Profile ID: <code>${esc(p.id)}</code></p>`,`<div class="modal-actions"><button class="secondary-btn" id="copyProfile">COPY PROFILE ID</button><button class="primary-btn" id="closeProfile">CLOSE</button></div>`,effectClass);
  $("#closeProfile").onclick=closeModal;
  $("#copyProfile").onclick=()=>{navigator.clipboard?.writeText(p.id);toast("Profile ID copied.")};
-}function openBundlesPrompt(){
- modal("WHATS UR ACCOUNT ID?",`<p class="bundle-prompt-copy">IFM YOU WANNA SEE JUST HOW THE BUNDLES WOULD LOOK ON YOURE CARD. COPY UR ID AND PAST IT HERE!</p><label class="bundle-id-label" for="bundleAccountId">ACCOUNT ID</label><input id="bundleAccountId" class="bundle-id-input" type="text" autocomplete="off" spellcheck="false" placeholder="Example: k-logs"><p id="bundleIdError" class="bundle-id-error" aria-live="polite"></p>`,`<div class="modal-actions"><button class="primary-btn" id="bundleSubmit">VIEW BUNDLES</button></div>`,"bundle-prompt");
- const input=$("#bundleAccountId"),error=$("#bundleIdError");
- const submit=()=>{
-  const id=input.value.trim().toLowerCase();
-  const person=profiles.find(item=>item.id.toLowerCase()===id);
-  if(!person){error.textContent="That account ID wasn't found. Check it and try again.";input.focus();return;}
-  closeModal();
-  window.setTimeout(()=>showBundleShop(person),240);
+}function openWEVentsVerification(){
+ const licenses={
+  "TUtiWX5TQk0VMtRErhiu2aLe3u2fi2Yp":"alex",
+  "4c9d93e4465178f06a65ff93a8c39226d45057f5470909379718f855eecb2f77":"kuya"
  };
- $("#bundleSubmit").onclick=submit;
- input.addEventListener("keydown",event=>{if(event.key === "Enter")submit()});
+ modal("WE.Vents.com",`<div class="wevents-verification"><img class="wevents-verification-logo" src="VFX/Verify-logo.png" alt="WE.Vents verification"><h2>HEY WAIT A SEC, ARE YOU LICENSED?</h2><p>This is for people who deals with w11.</p><label for="weventsLicense">LICENSE</label><input id="weventsLicense" type="text" autocomplete="off" spellcheck="false" placeholder="Enter your WE.Vents license"><p class="wevents-license-note"><b>NOTE:</b> never share your license with anyone for your own privacy. If you do end up sharing it, it can lead to you getting banned from ever using Commentate and any upcoming websites.</p><p id="weventsLicenseError" class="wevents-license-error" aria-live="polite"></p></div>`,`<div class="modal-actions"><button class="secondary-btn" id="cancelWEVents">CANCEL</button><button class="primary-btn" id="submitWEVents">VERIFY LICENSE</button></div>`,"wevents-verification");
+ const input=$("#weventsLicense"),error=$("#weventsLicenseError");
+ const submit=()=>{
+  const profileId=licenses[input.value.trim()];
+  if(!profileId){error.textContent="That license isn't valid. Check it and try again.";input.focus();return;}
+  const person=profile(profileId);
+  sessionStorage.setItem("weventsProfileId",profileId);
+  modal("WE.Vents.com",`<div class="wevents-success"><img src="VFX/Correct.png" alt="License verified"><h2>PERFECT! Welcome to WE.Vents.com @${esc(person.username)} :3</h2><p>This should only take a min.</p></div>`,"wevents-success");
+  window.setTimeout(()=>{window.location.href="wevents.html"},1200);
+ };
+ $("#cancelWEVents").onclick=closeModal;
+ $("#submitWEVents").onclick=submit;
+ input.addEventListener("keydown",event=>{if(event.key==="Enter")submit()});
  input.focus();
 }
-function showBundleShop(person){
- const bundleCards=`<article class="bundle-option bundle-option--angelic"><div class="bundle-option-art"><img src="VFX/Angelics-light-top-banner.png" alt="Angelic Light bundle preview"><span>ANGELIC LIGHT</span></div><h3>Angelic Light</h3><p>Golden light, celestial detail, and a soft glowing profile frame.</p><div class="bundle-comes-with"><b>COMES WITH</b><ul><li><img src="VFX/Angelics-light-top-banner.png" alt="">Profile card banner</li><li><img src="VFX/Angelics-light-profile-dec.png" alt="">Profile decoration</li><li><img src="Badges/Angelics-light-badge.png" alt="">Angelic's First Light username trophy</li></ul></div><div class="bundle-price">US$79.99</div><small>ART MADE BY: COMMENTATE VFX</small><button type="button" class="bundle-select" data-bundle-select="Angelic Light">SELECT BUNDLE</button></article><article class="bundle-option bundle-option--dead-rose"><div class="bundle-option-art"><img src="VFX/Dead-rose-top-banner.png" alt="Dead Rose bundle preview"><span>DEAD ROSE</span></div><h3>Dead Rose</h3><p>Neon red rose symbols, a dark crimson frame, and a dramatic profile decoration.</p><div class="bundle-price">US$99.99</div><small>ART MADE BY: COMMENTATE VFX</small><button type="button" class="bundle-select" data-bundle-select="Dead Rose">SELECT BUNDLE</button></article>`;
- const bannerTint=/^#[\da-f]{6}$/i.test(person.profileBannerTint||"")?person.profileBannerTint:null;
- const previewHeroStyle=person.profileBackground?`style="background-image:linear-gradient(180deg,${bannerTint?`${esc(bannerTint)}99`:"rgba(10,10,14,.35)"} 0%,${bannerTint?"rgba(45,5,12,.82)":"rgba(10,10,14,.85)"} 100%),url('${esc(person.profileBackground)}');background-size:cover;background-position:center;padding:14px;border-radius:12px"`:"";
- const previewProfile=`<div class="modal bundle-profile-preview profile-card--angelic-light"><h2><div class="profile-hero profile-hero--angelic-light" ${previewHeroStyle}><img class="profile-card-angelic-profile-dec" src="VFX/Angelics-light-profile-dec.png" alt="">${avatar(person)}<div><h2 class="profile-card-name">${usernameLabel(person,person.displayName)}</h2><p class="profile-card-handle">@${usernameLabel(person,person.username)} ${badge(person)}</p></div></div></h2><p>${esc(person.bio)}</p><div class="profile-stats"><span><b>${formatCount(person.followers)}</b> FOLLOWERS</span>${person.following===undefined?"":`<span><b>${formatCount(person.following)}</b> FOLLOWING</span>`}<span><b>${posts.filter(x=>x.profileId===person.id).length}</b> POSTS</span><span><b>${person.artist?"ARTIST":esc(person.role||"MEMBER")}</b></span></div><p>${person.artist?`♫ ${esc(person.musicName)}`:"Not listed as an artist."}</p><p>Profile ID: <code>${esc(person.id)}</code></p><div class="modal-actions"><button class="secondary-btn" type="button">COPY PROFILE ID</button><button class="primary-btn" type="button">CLOSE</button></div></div>`;
- modal("BUNDLES",`<div class="bundle-shop-head"><span>BUNDLE PREVIEW</span><small>PROFILE ID: ${esc(person.id)}</small></div><div class="bundle-shop-stage">${previewProfile}<div class="bundle-stage-copy"><b>YOUR ACCOUNT, UPGRADED</b><p>Preview premium VFX bundles on your profile card before choosing one.</p></div></div><div class="bundle-card-grid">${bundleCards}</div>`,`<div class="modal-actions"><button class="primary-btn" id="closeBundleShop">CLOSE SHOP</button></div>`,"bundle-shop");
- $("#closeBundleShop").onclick=closeModal;
- document.querySelectorAll("[data-bundle-select]").forEach(button=>button.onclick=()=>toast(`${button.dataset.bundleSelect} bundle selected.`));
-}
-$("#bundlesNav").onclick=openBundlesPrompt;$("#adminBtn").onclick=askPin;$("#gateUnlock").onclick=askPin;$("#openUpdates").onclick=()=>modal("WHAT'S NEW — COMMENTATE",`<p><b>01 / The feed is alive.</b><br>Newest posts appear first. The public view starts with two posts.</p><p><b>02 / Community profiles.</b><br>Tap a username or avatar to open a profile card.</p><p><b>03 / Admin controls.</b><br>Use the admin key to unlock older posts, create posts and add comments.</p><p><b>04 / Music corner.</b><br>Drag the player by its title bar and resize from the bottom-right corner.</p>`,`<div class="modal-actions"><button class="primary-btn" id="closeProfile">LET'S GO</button></div>`);$("#modalRoot").addEventListener("click",e=>{if(e.target.id==="closeProfile")closeModal()});
+$("#ventsNav").onclick=openWEVentsVerification;$("#adminBtn").onclick=askPin;$("#gateUnlock").onclick=askPin;$("#openUpdates").onclick=()=>modal("WHAT'S NEW — COMMENTATE",`<p><b>01 / The feed is alive.</b><br>Newest posts appear first. The public view starts with two posts.</p><p><b>02 / Community profiles.</b><br>Tap a username or avatar to open a profile card.</p><p><b>03 / Admin controls.</b><br>Use the admin key to unlock older posts, create posts and add comments.</p><p><b>04 / Music corner.</b><br>Drag the player by its title bar and resize from the bottom-right corner.</p>`,`<div class="modal-actions"><button class="primary-btn" id="closeProfile">LET'S GO</button></div>`);$("#modalRoot").addEventListener("click",e=>{if(e.target.id==="closeProfile")closeModal()});
 function setPeoplePanelOpen(open){
  const panel=$("#onlinePanel");
  panel.classList.toggle("hidden",!open);
@@ -654,7 +650,18 @@ document.body.addEventListener("keydown",e=>{
  badgeModal(el.dataset.badgeName,el.dataset.badgeImage,el.dataset.badgeDescription);
 });
 $("#adminBtn").insertAdjacentHTML("beforebegin",`<button id="newPost" class="icon-btn" title="Create post" aria-label="Create post">＋</button><button id="accountPost" class="icon-btn" title="Create a post as the selected account" aria-label="Create a post as the selected account">★</button><button id="accountSwitch" class="icon-btn account-switch-button" title="Switch posting account" aria-label="Switch posting and commenting account"><span aria-hidden="true">⟳</span></button>`);$("#newPost").onclick=()=>admin?postEditor():askPin();$("#accountPost").onclick=()=>postEditor(null,true);$("#accountSwitch").onclick=switchPostingAccount;updateAccountSwitchButton();
-$("#openPlayer").onclick=()=>$("#musicPlayer").classList.remove("hidden");$("#musicToggle").onclick=()=>$("#musicPlayer").classList.toggle("hidden");$("#closePlayer").onclick=()=>$("#musicPlayer").classList.add("hidden");$("#minPlayer").onclick=()=>$("#musicPlayer").classList.toggle("compact");
+function openCommentateRadio(){
+ $("#musicPlayer").classList.remove("hidden");
+ $("#musicToggle").setAttribute("aria-expanded","true");
+}
+function closeCommentateRadio(){
+ $("#musicPlayer").classList.add("hidden");
+ $("#musicToggle").setAttribute("aria-expanded","false");
+}
+$("#openPlayer").onclick=openCommentateRadio;
+$("#musicToggle").onclick=()=>{$("#musicPlayer").classList.contains("hidden")?openCommentateRadio():closeCommentateRadio()};
+$("#closePlayer").onclick=closeCommentateRadio;
+$("#minPlayer").onclick=()=>$("#musicPlayer").classList.toggle("compact");
 const tracks=[
  {title:"Loze gaze.",src:"assets/Love gaze..mp4",artist:"MoringShedding_grey"},
  {title:"Made Us.",src:"assets/Made Us..mp4",artist:"deserve"},

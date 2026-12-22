@@ -14,7 +14,7 @@ export default {
   badges: [
     { id: "you-been-here", name: "You Been Here Long Enough", image: "Badges/You Been Here Long Enough.webp" },
     { id: "in-your-prime", name: "IN YOU'RE PRIME", image: "Badges/IN YOU'RE PRIME.webp" },
-    { id: "", name: "", image: "" },
+    { id: "commentate-admin", name: "commentate-admin", image: "Badges/Commentate_admin.png" },
     { id: "", name: "", image: "" },
     { id: "", name: "", image: "" },
     { id: "", name: "", image: "" },
@@ -30,7 +30,7 @@ export default {
   maxPosts: 10,
   maxComments: 10,
   followers: 8200000,
-  profileCardEffects: { moonydays: false, festiveBatHood: false, angelicLight: false, deadRose: false },
+  profileCardEffects: { moonydays: false, festiveBatHood: false, angelicLight: false },
   presence: "random",
   usernameEffect: { enabled: false, colors: ["#ff3158", "#101116", "#ffffff"] }
 };

@@ -1,0 +1,36 @@
+/* WE.Vents keeps the Commentate UI and changes only the color system/background. */
+body.wevents-body{--bg:#000;--panel:#050505;--panel2:#0a0a0a;--line:#303030;--red:#fff;--pink:#fff;--muted:#aaa;--white:#fff;background:#000;color:#fff}
+body.wevents-body:after{background:linear-gradient(90deg,#000d,#000c),url("VFX/weventsbackground.gif") center/cover fixed;opacity:.72}
+body.wevents-body .stars{opacity:.14;background-image:radial-gradient(#fff 1px,transparent 1px)}
+body.wevents-body .topbar,body.wevents-body .sidebar,body.wevents-body .panel,body.wevents-body .post,body.wevents-body .modal,body.wevents-body .music-player,body.wevents-body .online-panel,body.wevents-body .device-setup,body.wevents-body .device-setup-backdrop,body.wevents-body .track-list,body.wevents-body .player-body,body.wevents-body .radio-settings{background:#050505;color:#fff}
+body.wevents-body .topbar{border-bottom-color:#2c2c2c;background:#000d}
+body.wevents-body .panel,body.wevents-body .post,body.wevents-body .modal,body.wevents-body .music-player,body.wevents-body .online-panel,body.wevents-body .device-setup,body.wevents-body .device-option{border-color:#303030;box-shadow:0 14px 42px #000c}
+body.wevents-body .brand small,body.wevents-body .live-dot,body.wevents-body .eyebrow,body.wevents-body .side-label,body.wevents-body .sort-label,body.wevents-body .side-title,body.wevents-body .mini-stat span,body.wevents-body .side-foot,body.wevents-body .post-text,body.wevents-body .comment-content,body.wevents-body .online-panel-head small,body.wevents-body .online-person-names small,body.wevents-body .online-presence,body.wevents-body .device-option small,body.wevents-body .radio-speed,body.wevents-body .radio-volume span{color:#aaa}
+body.wevents-body .brand-icon,body.wevents-body .live-dot:before,body.wevents-body .nav.active,body.wevents-body .nav:hover,body.wevents-body .nav:focus-visible,body.wevents-body .action.liked,body.wevents-body .primary-btn,body.wevents-body .admin-btn,body.wevents-body .icon-btn,body.wevents-body .radio-setting-button.active,body.wevents-body .text-btn,body.wevents-body .action:hover,body.wevents-body .action:focus-visible{color:#000}
+body.wevents-body .brand-icon{text-shadow:none}
+body.wevents-body .live-dot:before,body.wevents-body .online-presence i{background:#fff;box-shadow:none}
+body.wevents-body .nav,body.wevents-body .action,body.wevents-body .icon-btn,body.wevents-body .admin-btn,body.wevents-body .primary-btn,body.wevents-body .secondary-btn,body.wevents-body .tiny-send,body.wevents-body .radio-setting-button,body.wevents-body .device-option,body.wevents-body .track-item,body.wevents-body .online-panel-actions button{border-color:#3a3a3a;background:#0b0b0b;color:#fff}
+body.wevents-body .nav.active,body.wevents-body .nav:hover,body.wevents-body .nav:focus-visible,body.wevents-body .action:hover,body.wevents-body .action:focus-visible,body.wevents-body .action.liked,body.wevents-body .primary-btn,body.wevents-body .admin-btn,body.wevents-body .tiny-send,body.wevents-body .radio-setting-button.active,body.wevents-body .people-toggle[aria-expanded="true"]{background:#fff;color:#000;border-color:#fff}
+body.wevents-body .nav.active span,body.wevents-body .nav:hover span,body.wevents-body .nav:focus-visible span{color:#000}
+body.wevents-body .primary-btn,body.wevents-body .admin-btn{background:#fff;color:#000;box-shadow:none}
+body.wevents-body input,body.wevents-body select,body.wevents-body textarea,body.wevents-body .comment-compose input{border-color:#3a3a3a!important;background:#050505!important;color:#fff!important}
+body.wevents-body input:focus,body.wevents-body select:focus,body.wevents-body textarea:focus,body.wevents-body .comment-compose input:focus{border-color:#fff!important;box-shadow:0 0 12px #ffffff38!important}
+body.wevents-body .post,body.wevents-body .panel,body.wevents-body .modal,body.wevents-body .online-panel,body.wevents-body .music-player,body.wevents-body .device-setup{background:linear-gradient(145deg,#080808,#030303)}
+body.wevents-body .post-head,body.wevents-body .post-actions,body.wevents-body .comments,body.wevents-body .comment-compose,body.wevents-body .online-panel-head,body.wevents-body .radio-settings,body.wevents-body .device-option,body.wevents-body .track-item{border-color:#2c2c2c}
+body.wevents-body .post-text,body.wevents-body .comment-content,body.wevents-body .profile-stats,body.wevents-body .device-setup p{color:#d5d5d5}
+body.wevents-body .react,body.wevents-body .comment-react-count,body.wevents-body .profile-theme-badge,body.wevents-body .badge{border-color:#3a3a3a;background:#0c0c0c;color:#fff}
+body.wevents-body .react:hover,body.wevents-body .react:focus-visible,body.wevents-body .comment-react-count:hover,body.wevents-body .profile-theme-badge:hover,body.wevents-body .profile-theme-badge:focus-visible{border-color:#fff;background:#171717;color:#fff}
+body.wevents-body .avatar,body.wevents-body .online-avatar,body.wevents-body .profile-avatar-link .avatar,body.wevents-body .post-profile-link .avatar,body.wevents-body .comment-profile-link .avatar{border-color:#3a3a3a;background:#080808}
+body.wevents-body .online-panel,body.wevents-body .online-list,body.wevents-body .online-person,body.wevents-body .online-panel-head,body.wevents-body .online-panel-actions button,body.wevents-body .online-resize{border-color:#303030}
+body.wevents-body .online-panel-actions button:hover,body.wevents-body .online-panel-actions button:focus-visible{border-color:#fff;color:#fff}
+body.wevents-body .online-person-names b,body.wevents-body .online-panel-head b,body.wevents-body .online-person-names small,body.wevents-body .online-presence{color:#fff}
+body.wevents-body .music-player,body.wevents-body .player-head,body.wevents-body .player-body,body.wevents-body .track-list,body.wevents-body .radio-settings{border-color:#303030;background:#050505}
+body.wevents-body .player-head,body.wevents-body .player-body,body.wevents-body .track-list{color:#fff}
+body.wevents-body .album-art,body.wevents-body .album-small,body.wevents-body .track-item.active,body.wevents-body .track-item:hover,body.wevents-body .track-item:focus-visible{border-color:#fff;background:#111;color:#fff}
+body.wevents-body .modal-backdrop,body.wevents-body .device-setup-backdrop{background:#000d;backdrop-filter:blur(12px)}
+body.wevents-body .modal h2,body.wevents-body .modal h3,body.wevents-body .modal b,body.wevents-body .modal strong,body.wevents-body .modal label,body.wevents-body .profile-card-name,body.wevents-body .profile-card-handle{color:#fff}
+body.wevents-body .modal p,body.wevents-body .modal small,body.wevents-body .badge-detail p,body.wevents-body .profile-stats span,body.wevents-body .profile-stats b{color:#bdbdbd}
+body.wevents-body .badge-detail,body.wevents-body .reaction-picker-grid,body.wevents-body .reaction-choice,body.wevents-body .profile-hero,body.wevents-body .profile-hero--moonydays,body.wevents-body .profile-hero--festive-bat{border-color:#303030;background:#050505}
+body.wevents-body .reaction-choice:hover,body.wevents-body .reaction-choice:focus-visible{border-color:#fff;box-shadow:0 0 12px #ffffff55}
+body.wevents-body .toast{border-color:#fff;background:#050505;color:#fff;box-shadow:0 10px 30px #000}
+.wevents-loader{z-index:20}

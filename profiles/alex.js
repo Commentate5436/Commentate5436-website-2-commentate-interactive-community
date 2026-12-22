@@ -14,7 +14,7 @@ export default {
   // Member badges: replace an id or image path to display a badge next to verified.
   badges: [
     { id: "you-been-here", name: "You Been Here Long Enough", image: "Badges/You Been Here Long Enough.webp" },
-    { id: "", name: "", image: "" },
+    { id: "licensed", name: "Licensed Venter", image: "VFX/Correct.png" },
     { id: "", name: "", image: "" },
     { id: "", name: "", image: "" },
     { id: "", name: "", image: "" },
@@ -31,7 +31,7 @@ export default {
   maxPosts: 10,
   maxComments: 10,
   followers: 5689,
-  profileCardEffects: { moonydays: false, festiveBatHood: false, angelicLight: false, deadRose: false },
+  profileCardEffects: { moonydays: false, festiveBatHood: false, angelicLight: false },
   presence: "offline",
   usernameEffect: { enabled: false, colors: ["#ff3158", "#101116", "#ffffff"] }
 };

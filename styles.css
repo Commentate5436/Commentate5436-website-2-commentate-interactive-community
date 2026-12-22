@@ -389,75 +389,19 @@ body[data-device="desktop"] .sidebar{display:block}
  .online-person-badges{padding-left:42px}
 }
 
-/* Dead Rose profile VFX: ready for later, disabled by account settings. */
-.modal.profile-card--dead-rose{position:relative;isolation:isolate;overflow:visible;border-color:#ff3158;box-shadow:0 12px 40px #0008,0 0 20px #ff31582e,inset 0 0 24px #3b071433}
-.modal.profile-card--dead-rose::before{position:absolute;inset:-70px -15px 0;z-index:0;content:"✦  ◆  ✧  ✦  ◆  ✧\A✧  ✦  ◆  ✧  ✦  ◆\A✦  ◆  ✧  ✦  ◆  ✧\A◆  ✧  ✦  ◆  ✧  ✦\A✧  ✦  ◆  ✧  ✦  ◆";overflow:hidden;white-space:pre;word-spacing:10px;color:#ff3158;font:11px 'DM Mono',monospace;line-height:40px;letter-spacing:12px;text-shadow:0 0 6px #fff,0 0 12px #ff3158,0 0 22px #ff3158;opacity:.62;pointer-events:none;animation:dead-rose-symbol-rain 14s linear infinite}
-.modal.profile-card--dead-rose::after{position:absolute;top:-70px;left:-23px;z-index:5;width:calc(100% + 46px);height:248px;content:"";pointer-events:none;background:url("VFX/Dead-rose-top-banner.png") center top/104% 248px no-repeat;filter:drop-shadow(0 3px 9px #ff315899)}
-.modal.profile-card--dead-rose>*{position:relative;z-index:1}
-.profile-hero--dead-rose{position:relative;min-height:190px;overflow:visible}
-.profile-hero--dead-rose>.avatar{position:absolute;top:38%;left:50%;z-index:2;transform:translate(-50%,-50%)}
-.profile-hero--dead-rose>div{position:absolute;top:79%;left:50%;z-index:2;max-width:calc(100% - 90px);text-align:center;transform:translateX(-50%)}
-.profile-hero--dead-rose .profile-card-name{margin:0 0 4px;line-height:1.15}
-.profile-hero--dead-rose .profile-card-handle{margin:0;line-height:1.35}
-.profile-hero--dead-rose .profile-badges{justify-content:center;margin-left:0}
-.profile-card-dead-rose-profile-dec{position:absolute;top:38%;left:50%;z-index:3;width:98px;height:112px;object-fit:contain;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 0 6px #ff3158aa)}
-@keyframes dead-rose-symbol-rain{from{transform:translateY(-34px)}to{transform:translateY(34px)}}
-
-/* Bundles account-ID prompt and premium VFX shop. */
-.bundle-prompt-backdrop{animation:bundle-media-focus 1s ease both}
-@keyframes bundle-media-focus{0%{opacity:0;backdrop-filter:blur(0)}35%{opacity:1;backdrop-filter:blur(14px)}100%{opacity:1;backdrop-filter:blur(8px)}}
-.modal.bundle-prompt{width:min(450px,94vw);border-color:#ff3158;box-shadow:0 24px 80px #000c,0 0 28px #ff315838}
-.modal.bundle-prompt h2{margin-top:0;color:#fff;text-shadow:0 0 12px #ff3158}
-.bundle-prompt-copy{color:#c7bcc2;font-size:12px;line-height:1.7}
-.bundle-id-label{display:block;margin:18px 0 7px;color:#ff8298;font:9px 'DM Mono',monospace;letter-spacing:1.4px}
-.bundle-id-input{width:100%;padding:12px 13px;border:1px solid #55303b;border-radius:9px;background:#0d0b10;color:#fff;outline:none;font:12px 'DM Mono',monospace}
-.bundle-id-input:focus{border-color:#ff3158;box-shadow:0 0 14px #ff315844}
-.bundle-id-error{min-height:18px;margin:8px 0 0;color:#ff8298;font-size:10px}
-.modal.bundle-shop{width:min(960px,96vw);max-height:calc(100dvh - 32px);padding:0;overflow:auto;border-color:#ff3158;background:linear-gradient(145deg,#161015,#0d0c11);box-shadow:0 24px 90px #000c,0 0 32px #ff315836}
-.modal.bundle-shop h2{margin:0;padding:17px 20px;border-bottom:1px solid #4b2733;color:#fff;letter-spacing:1px;text-shadow:0 0 12px #ff3158}
-.bundle-shop-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 20px;border-bottom:1px solid #32252b;color:#ff9aae;font:9px 'DM Mono',monospace;letter-spacing:1.2px}
-.bundle-shop-head small{color:#9f9299;letter-spacing:.5px}
-.bundle-shop-stage{display:grid;grid-template-columns:minmax(0,550px) 1fr;align-items:center;gap:30px;min-height:340px;padding:26px 34px;background:radial-gradient(circle at 28% 50%,#ff315827,transparent 38%),linear-gradient(110deg,#210910,#0d0c11 65%)}
-.bundle-profile-preview{width:100%;max-height:none;overflow:visible}
-.bundle-floating-card{position:relative;width:260px;height:300px;overflow:hidden;border:1px solid #ff3158;border-radius:16px;background:linear-gradient(145deg,#260914,#0e0c11);box-shadow:0 18px 45px #0009,0 0 28px #ff315857;animation:bundle-card-float 4s ease-in-out infinite}
-.bundle-floating-card--angelic{border-color:#d8b459;background:linear-gradient(180deg,#241c0d99,#0e0c11ed),var(--bundle-profile-background,linear-gradient(145deg,#221808,#0e0c11));background-size:cover;background-position:center;box-shadow:0 18px 45px #0009,0 0 24px #d8b45955}
-.bundle-floating-card--angelic:before{color:#d8b459;text-shadow:0 0 8px #d8b459}
-.bundle-floating-card--angelic .bundle-floating-banner{filter:drop-shadow(0 4px 10px #d8b45999)}
-.bundle-floating-card--angelic .bundle-floating-dec{filter:drop-shadow(0 0 8px #d8b459aa)}
-.bundle-floating-card--angelic>.avatar{border-color:#d8b459;box-shadow:0 0 16px #d8b45999}
-.bundle-floating-card--angelic>div b{text-shadow:0 0 10px #d8b459}
-.bundle-floating-card--angelic>div small{color:#efd593}
-.bundle-floating-card:before{position:absolute;inset:0;z-index:1;content:"✦  ◆  ✧\A◆  ✦  ✧\A✧  ◆  ✦";padding:70px 12px 0;white-space:pre;color:#ff3158;font:10px 'DM Mono',monospace;line-height:38px;letter-spacing:10px;text-shadow:0 0 8px #ff3158;opacity:.58;pointer-events:none}
-.bundle-floating-banner{position:absolute;top:-48px;left:-11%;z-index:2;width:122%;height:180px;object-fit:contain;filter:drop-shadow(0 4px 10px #ff315899)}
-.bundle-floating-dec{position:absolute;top:58px;left:50%;z-index:3;width:110px;height:126px;object-fit:contain;transform:translateX(-50%);filter:drop-shadow(0 0 8px #ff3158aa)}
-.bundle-floating-card>.avatar{position:absolute;top:84px;left:50%;z-index:2;width:86px;height:86px;transform:translateX(-50%);border:2px solid #ff3158;box-shadow:0 0 16px #ff315899}
-.bundle-floating-card>div{position:absolute;right:18px;bottom:32px;left:18px;z-index:4;display:grid;gap:4px;text-align:center}
-.bundle-floating-card>div b{font-size:15px;color:#fff;text-shadow:0 0 10px #ff3158}
-.bundle-floating-card>div small{color:#ffb3c1;font:9px 'DM Mono',monospace}
-.bundle-stage-copy b{display:block;color:#fff;font-size:18px;letter-spacing:.8px}
-.bundle-stage-copy p{max-width:390px;margin:10px 0 0;color:#bbaeb4;font-size:12px;line-height:1.7}
-.bundle-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:20px}
-.bundle-option{padding:14px;border:1px solid #49313a;border-radius:12px;background:#17141a}
-.bundle-option h3{margin:12px 0 4px;color:#fff;font-size:17px}
-.bundle-option--angelic{border-color:#80662f;box-shadow:inset 0 0 24px #d8b45910}
-.bundle-option--dead-rose{border-color:#ff3158;box-shadow:inset 0 0 24px #ff315810}
-.bundle-option-art{position:relative;height:132px;overflow:hidden;border-radius:8px;background:#09090d}
-.bundle-option-art img{width:100%;height:100%;object-fit:contain}
-.bundle-option-art span{position:absolute;right:10px;bottom:8px;padding:5px 7px;border:1px solid #ff3158;border-radius:6px;background:#10070bd9;color:#fff;font:9px 'DM Mono',monospace;letter-spacing:1px;text-shadow:0 0 8px #ff3158}
-.bundle-option--angelic .bundle-option-art span{border-color:#d8b459;background:#110e08d9;text-shadow:0 0 8px #d8b459}
-.bundle-option p{min-height:55px;margin:12px 0;color:#b7adb3;font-size:11px;line-height:1.6}
-.bundle-comes-with{margin:12px 0 14px;padding:11px;border:1px solid #493b2b;border-radius:8px;background:#100e0b}
-.bundle-comes-with>b{display:block;margin-bottom:8px;color:#d8b459;font:9px 'DM Mono',monospace;letter-spacing:1.2px}
-.bundle-comes-with ul{display:grid;gap:7px;margin:0;padding:0;list-style:none}
-.bundle-comes-with li{display:flex;align-items:center;gap:8px;color:#d9d0c4;font-size:10px}
-.bundle-comes-with li img{width:28px;height:28px;object-fit:contain;border-radius:5px;background:#0b0906}
-.bundle-price{color:#fff;font-size:20px;font-weight:800;text-shadow:0 0 12px #ff3158}
-.bundle-option small{display:block;margin:6px 0 12px;color:#ff8298;font:8px 'DM Mono',monospace;letter-spacing:.8px}
-.bundle-select{width:100%;padding:10px;border:1px solid #ff3158;border-radius:8px;background:#2a0c15;color:#fff;font-size:10px;font-weight:800;letter-spacing:1px}
-.bundle-option--angelic .bundle-select{border-color:#d8b459;background:#211708}
-.bundle-option--angelic .bundle-select:hover,.bundle-option--angelic .bundle-select:focus-visible{background:#80662f;box-shadow:0 0 18px #d8b45988}
-.bundle-select:hover,.bundle-select:focus-visible{outline:none;background:#ff3158;box-shadow:0 0 18px #ff315888}
-@keyframes bundle-card-float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
-@media(max-width:700px){.bundle-shop-stage{grid-template-columns:1fr;justify-items:center;padding:22px 18px}.bundle-stage-copy{text-align:center}.bundle-card-grid{grid-template-columns:1fr}.bundle-shop-head{align-items:flex-start;flex-direction:column}}
-@media(prefers-reduced-motion:reduce){.modal.profile-card--dead-rose::before,.bundle-prompt-backdrop,.bundle-floating-card{animation:none}}
+/* WE.Vents license verification. */
+.wevents-nav{gap:8px}
+.wevents-nav img{width:24px;height:24px;margin-left:auto;object-fit:contain;filter:drop-shadow(0 0 6px #fff)}
+.modal.wevents-verification,.modal.wevents-success{width:min(560px,94vw);border-color:#d9d9d9;background:#09090d;box-shadow:0 24px 90px #000c,0 0 30px #ffffff22}
+.wevents-verification{text-align:center}
+.wevents-verification-logo{width:min(260px,70%);height:auto;object-fit:contain;margin:0 auto 8px}
+.wevents-verification h2,.wevents-success h2{margin:10px 0;color:#fff;text-shadow:0 0 10px #fff,0 0 20px #ffffff66}
+.wevents-verification p,.wevents-success p{color:#d2d2d2}
+.wevents-verification label{display:block;margin:18px 0 7px;color:#fff;font:9px 'DM Mono',monospace;letter-spacing:1.4px}
+.wevents-verification input{width:100%;border-color:#777;background:#050505;color:#fff;text-align:center;font:12px 'DM Mono',monospace}
+.wevents-verification input:focus{border-color:#fff;box-shadow:0 0 14px #ffffff55}
+.wevents-license-note{margin:16px 0 0;padding:12px;border:1px solid #555;border-radius:8px;background:#101010;font-size:10px;line-height:1.6}
+.wevents-license-error{min-height:18px;margin:8px 0 0;color:#fff}
+.wevents-success{text-align:center}
+.wevents-success img{width:min(300px,80%);height:auto;object-fit:contain}
 

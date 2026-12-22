@@ -14,9 +14,7 @@ export default {
   badges: [
     { id: "you-been-here", name: "You Been Here Long Enough", image: "Badges/You Been Here Long Enough.webp" },
     { id: "in-your-prime", name: "IN YOU'RE PRIME", image: "Badges/IN YOU'RE PRIME.webp" },
-    { id: "moony-lights", name: "Moony Lights", image: "Badges/MoonyLights.png" },
-    { id: "festive-bat-hood", name: "Festive Bat Hood", image: "Badges/FeestiveBatHood.png" },
-    { id: "", name: "", image: "" },
+    { id: "licensed", name: "Licensed Venter", image: "VFX/Correct.png" },
     { id: "", name: "", image: "" },
     { id: "", name: "", image: "" },
     { id: "", name: "", image: "" },
@@ -30,7 +28,7 @@ export default {
   maxPosts: 10,
   maxComments: 10,
   followers: 70000,
-  profileCardEffects: { moonydays: false, festiveBatHood: false, angelicLight: false, deadRose: false },
+  profileCardEffects: { moonydays: false, festiveBatHood: false, angelicLight: false },
   presence: "random",
   usernameEffect: { enabled: true, colors: ["#ffffff", "#101116", "#ffffff"] }
 };
