@@ -539,7 +539,7 @@ function clubModal(id){
 function profileModal(id){
  let p=profile(id);
  const effects=p.profileCardEffects||{};
- const effectClass=effects.angelicLight?"profile-card--angelic-light":effects.moonydays?"profile-card--moonydays":effects.festiveBatHood?"profile-card--festive-bat":"";
+ const effectClass=effects.angelicLight?"profile-card--angelic-light":effects.moonydays?"profile-card--moonydays":effects.festiveBatHood?"profile-card--festive-bat":effects.pitchBlackWhite?"profile-card--pitch-black-white":"";
  const theme=effects.angelicLight?{name:"angelic-light"}:effects.moonydays?{name:"moonydays",image:"Badges/MoonyLights.png"}:effects.festiveBatHood?{name:"festive-bat",image:"Badges/FeestiveBatHood.png"}:null;
  const heroClass=theme?`profile-hero profile-hero--${theme.name}`:"profile-hero";
  const bannerTint=/^#[\da-f]{6}$/i.test(p.profileBannerTint||"")?p.profileBannerTint:null;
@@ -667,12 +667,29 @@ const tracks=[
  {title:"Made Us.",src:"assets/Made Us..mp4",artist:"deserve"},
  {title:"Bleeding",src:"assets/Bleeding.mp4",artist:"MoringShedding_grey"},
  {title:"Early Moring",src:"assets/Early Moring.mp4",artist:"MoringShedding_grey"},
- {title:"OG EECHOSHARE",src:"assets/OG%20EECHOSHARE.mp3",artist:"MoringShedding_grey"}
+ {title:"OG EECHOSHARE",src:"assets/OG%20EECHOSHARE.mp3",artist:"MoringShedding_grey"},
+ {title:"Will you answer?",src:"assets/Will%20you%20answer.mp4",artist:"jett",featured:true}
 ];let track=0;const audio=$("#audio");
 function fmt(s){return !isFinite(s)?"0:00":`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`}
 function madeBy(t){return `Made by @${t.artist}`}
-function loadTrack(i,play=false){track=(i+tracks.length)%tracks.length;$("#trackTitle").textContent=tracks[track].title;$("#nowTitle").textContent=tracks[track].title;$("#nowArtist").textContent=madeBy(tracks[track]);$("#trackArtist").textContent=madeBy(tracks[track]);audio.src=tracks[track].src;$("#trackList").innerHTML=tracks.map((t,j)=>`<button class="track-item ${j===track?'active':''}" data-track="${j}">♫ ${t.title}<small>Made by @${t.artist}</small></button>`).join("");if(play)audio.play().catch(()=>toast("Press play to start audio."));}
-$("#playTrack").onclick=()=>{if(audio.paused)audio.play().catch(()=>{});else audio.pause()};audio.onplay=()=>$("#playTrack").textContent="Ⅱ";audio.onpause=()=>$("#playTrack").textContent="▶";$("#nextTrack").onclick=()=>loadTrack(track+1,true);$("#prevTrack").onclick=()=>loadTrack(track-1,true);$("#trackList").onclick=e=>{let b=e.target.closest("[data-track]");if(b)loadTrack(+b.dataset.track,true)};audio.ontimeupdate=()=>{$("#seek").value=audio.duration?audio.currentTime/audio.duration*100:0;$("#elapsed").textContent=fmt(audio.currentTime);$("#duration").textContent=fmt(audio.duration)};$("#seek").oninput=()=>{if(audio.duration)audio.currentTime=audio.duration*$("#seek").value/100};audio.onended=()=>{if(audio.loop){return;}loadTrack(track+1,true)};
+function updateTrackPlaybackIcon(isPlaying){
+ const item=tracks[track];
+ const heart=Boolean(item?.featured)&&isPlaying;
+ const icon=heart?"♥":item?.featured?"★":"♫";
+ $("#albumArt").textContent=heart?"♥":item?.featured?"★":"✦";
+ $("#albumArt").classList.toggle("album-art--heart",heart);
+ $("#trackList").querySelectorAll(".track-item").forEach(button=>{
+  const selected=Number(button.dataset.track)===track;
+  button.classList.toggle("track-item--playing",selected&&heart);
+  if(selected){
+   const trackIcon=button.querySelector(".track-icon");
+   trackIcon.textContent=icon;
+   trackIcon.classList.toggle("track-icon--heart",heart);
+  }
+ });
+}
+function loadTrack(i,play=false){track=(i+tracks.length)%tracks.length;$("#trackTitle").textContent=tracks[track].title;$("#nowTitle").textContent=tracks[track].title;$("#nowArtist").textContent=madeBy(tracks[track]);$("#trackArtist").textContent=madeBy(tracks[track]);audio.src=tracks[track].src;$("#trackList").innerHTML=tracks.map((t,j)=>`<button class="track-item ${j===track?'active':''} ${t.featured?'track-item--featured':''}" data-track="${j}"><span class="track-icon" aria-hidden="true">${t.featured?'★':'♫'}</span><span class="track-item-copy"><span class="track-title">${t.title}</span><small>Made by @${t.artist}</small>${t.featured?'<span class="most-listened">MOST LISTENED</span>':''}</span></button>`).join("");updateTrackPlaybackIcon(false);if(play)audio.play().catch(()=>toast("Press play to start audio."));}
+$("#playTrack").onclick=()=>{if(audio.paused)audio.play().catch(()=>{});else audio.pause()};audio.onplay=()=>{$("#playTrack").textContent="Ⅱ";updateTrackPlaybackIcon(true)};audio.onpause=()=>{$("#playTrack").textContent="▶";updateTrackPlaybackIcon(false)};$("#nextTrack").onclick=()=>loadTrack(track+1,true);$("#prevTrack").onclick=()=>loadTrack(track-1,true);$("#trackList").onclick=e=>{let b=e.target.closest("[data-track]");if(b)loadTrack(+b.dataset.track,true)};audio.ontimeupdate=()=>{$("#seek").value=audio.duration?audio.currentTime/audio.duration*100:0;$("#elapsed").textContent=fmt(audio.currentTime);$("#duration").textContent=fmt(audio.duration)};$("#seek").oninput=()=>{if(audio.duration)audio.currentTime=audio.duration*$("#seek").value/100};audio.onended=()=>{if(audio.loop){return;}loadTrack(track+1,true)};
 
 const savedVolume=Number(localStorage.getItem("commentateRadioVolume"));
 $("#volume").value=Number.isFinite(savedVolume)&&savedVolume>=0&&savedVolume<=100?savedVolume:70;

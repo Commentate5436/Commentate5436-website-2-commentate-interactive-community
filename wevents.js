@@ -58,7 +58,7 @@ function closeModal(){ $("#modalRoot").innerHTML=""; }
 function profileModal(id){
  const p=profile(id);
  const effects=p.profileCardEffects||{};
- const effectClass=effects.angelicLight?"profile-card--angelic-light":effects.moonydays?"profile-card--moonydays":effects.festiveBatHood?"profile-card--festive-bat":"";
+ const effectClass=effects.angelicLight?"profile-card--angelic-light":effects.moonydays?"profile-card--moonydays":effects.festiveBatHood?"profile-card--festive-bat":effects.pitchBlackWhite?"profile-card--pitch-black-white":"";
  const theme=effects.angelicLight?{name:"angelic-light"}:effects.moonydays?{name:"moonydays",image:"Badges/MoonyLights.png"}:effects.festiveBatHood?{name:"festive-bat",image:"Badges/FeestiveBatHood.png"}:null;
  const heroClass=theme?`profile-hero profile-hero--${theme.name}`:"profile-hero";
  const bannerTint=/^#[\da-f]{6}$/i.test(p.profileBannerTint||"")?p.profileBannerTint:null;
@@ -185,12 +185,29 @@ const tracks=[
  {title:"Made Us.",src:"assets/Made Us..mp4",artist:"deserve"},
  {title:"Bleeding",src:"assets/Bleeding.mp4",artist:"MoringShedding_grey"},
  {title:"Early Moring",src:"assets/Early Moring.mp4",artist:"MoringShedding_grey"},
- {title:"OG EECHOSHARE",src:"assets/OG%20EECHOSHARE.mp3",artist:"MoringShedding_grey"}
+ {title:"OG EECHOSHARE",src:"assets/OG%20EECHOSHARE.mp3",artist:"MoringShedding_grey"},
+ {title:"Will you answer?",src:"assets/Will%20you%20answer.mp4",artist:"jett",featured:true}
 ];
 let track=0;
 const audio=$("#audio");
 function fmt(seconds){return !isFinite(seconds)?"0:00":`${Math.floor(seconds/60)}:${String(Math.floor(seconds%60)).padStart(2,"0")}`}
-function loadTrack(index,play=false){track=(index+tracks.length)%tracks.length;$("#trackTitle").textContent=tracks[track].title;$("#nowTitle").textContent=tracks[track].title;$("#nowArtist").textContent=`Made by @${tracks[track].artist}`;$("#trackArtist").textContent=`Made by @${tracks[track].artist}`;audio.src=tracks[track].src;$("#trackList").innerHTML=tracks.map((item,index)=>`<button class="track-item ${index===track?"active":""}" type="button" data-track="${index}">♫ ${item.title}<small>Made by @${item.artist}</small></button>`).join("");if(play)audio.play().catch(()=>{})}
+function updateTrackPlaybackIcon(isPlaying){
+ const item=tracks[track];
+ const heart=Boolean(item?.featured)&&isPlaying;
+ const icon=heart?"♥":item?.featured?"★":"♫";
+ $("#albumArt").textContent=heart?"♥":item?.featured?"★":"✦";
+ $("#albumArt").classList.toggle("album-art--heart",heart);
+ $("#trackList").querySelectorAll(".track-item").forEach(button=>{
+  const selected=Number(button.dataset.track)===track;
+  button.classList.toggle("track-item--playing",selected&&heart);
+  if(selected){
+   const trackIcon=button.querySelector(".track-icon");
+   trackIcon.textContent=icon;
+   trackIcon.classList.toggle("track-icon--heart",heart);
+  }
+ });
+}
+function loadTrack(index,play=false){track=(index+tracks.length)%tracks.length;$("#trackTitle").textContent=tracks[track].title;$("#nowTitle").textContent=tracks[track].title;$("#nowArtist").textContent=`Made by @${tracks[track].artist}`;$("#trackArtist").textContent=`Made by @${tracks[track].artist}`;audio.src=tracks[track].src;$("#trackList").innerHTML=tracks.map((item,index)=>`<button class="track-item ${index===track?"active":""} ${item.featured?"track-item--featured":""}" type="button" data-track="${index}"><span class="track-icon" aria-hidden="true">${item.featured?"★":"♫"}</span><span class="track-item-copy"><span class="track-title">${item.title}</span><small>Made by @${item.artist}</small>${item.featured?'<span class="most-listened">MOST LISTENED</span>':''}</span></button>`).join("");updateTrackPlaybackIcon(false);if(play)audio.play().catch(()=>{})}
 function openRadio(){
  $("#musicPlayer").classList.remove("hidden");
  $("#musicToggle").setAttribute("aria-expanded","true");
@@ -207,8 +224,8 @@ $("#playTrack").onclick=()=>audio.paused?audio.play().catch(()=>{}):audio.pause(
 $("#nextTrack").onclick=()=>loadTrack(track+1,true);
 $("#prevTrack").onclick=()=>loadTrack(track-1,true);
 $("#trackList").onclick=event=>{const button=event.target.closest("[data-track]");if(button)loadTrack(+button.dataset.track,true)};
-audio.onplay=()=>$("#playTrack").textContent="Ⅱ";
-audio.onpause=()=>$("#playTrack").textContent="▶";
+audio.onplay=()=>{$("#playTrack").textContent="Ⅱ";updateTrackPlaybackIcon(true)};
+audio.onpause=()=>{$("#playTrack").textContent="▶";updateTrackPlaybackIcon(false)};
 audio.ontimeupdate=()=>{$("#seek").value=audio.duration?audio.currentTime/audio.duration*100:0;$("#elapsed").textContent=fmt(audio.currentTime);$("#duration").textContent=fmt(audio.duration)};
 $("#seek").oninput=()=>{if(audio.duration)audio.currentTime=audio.duration*$("#seek").value/100};
 audio.onended=()=>{if(!audio.loop)loadTrack(track+1,true)};

@@ -278,6 +278,26 @@ body:after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;back
 }
 @media(prefers-reduced-motion:reduce){.video-controls,.video-play-toggle,.image-viewer-close{transition:none}.username-effect,.modal.profile-card--moonydays::after,.modal.profile-card--festive-bat::after,.modal.profile-card--angelic-light::before{animation:none}}
 
+.track-item{display:flex;align-items:center;gap:8px}
+.track-item-copy{display:flex;min-width:0;flex:1;flex-direction:column;gap:2px}
+.track-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track-icon{display:inline-flex;width:18px;flex:0 0 auto;align-items:center;justify-content:center;color:#ff8298;font-size:13px}
+.track-item--featured{position:relative;overflow:hidden;border:1px solid #4ddff066;background:linear-gradient(100deg,#0c2228,#16121d);box-shadow:0 0 13px #4ddfff22}
+.track-item--featured .track-title{color:#dffcff;font-weight:800;letter-spacing:.2px}
+.track-item--featured .track-icon{color:#80efff;text-shadow:0 0 8px #4ddfff}
+.track-item--featured .most-listened{align-self:flex-start;margin-top:2px;padding:2px 5px;border:1px solid #80efff88;border-radius:999px;background:#15343a;color:#bff8ff;font:7px 'DM Mono',monospace;letter-spacing:.8px;box-shadow:0 0 8px #4ddfff55}
+.track-item--featured.track-item--playing{border-color:#80efff;background:linear-gradient(100deg,#12343b,#321220);box-shadow:0 0 16px #4ddfff55}
+.track-icon--heart,.album-art--heart{color:#ff6684!important;text-shadow:0 0 8px #ff3158,0 0 18px #ff3158;animation:heart-beat .85s ease-in-out infinite}
+@keyframes heart-beat{0%,100%{transform:scale(1)}35%{transform:scale(1.28)}55%{transform:scale(.96)}75%{transform:scale(1.18)}}
+
+.modal.profile-card--pitch-black-white{background:#000;border-color:#d7d7d7;box-shadow:0 25px 100px #000,0 0 22px #ffffff24}
+.modal.profile-card--pitch-black-white .profile-hero{background-color:#000!important;background-blend-mode:luminosity;border-color:#4a4a4a}
+.modal.profile-card--pitch-black-white .profile-card-name,.modal.profile-card--pitch-black-white .profile-card-handle,.modal.profile-card--pitch-black-white p,.modal.profile-card--pitch-black-white .profile-stats,.modal.profile-card--pitch-black-white .profile-stats b{color:#fff}
+.modal.profile-card--pitch-black-white .profile-hero .avatar,.modal.profile-card--pitch-black-white .verified-badge,.modal.profile-card--pitch-black-white .profile-badge-image img{filter:grayscale(1) contrast(1.15)}
+.modal.profile-card--pitch-black-white .profile-stats{border-color:#555}
+.modal.profile-card--pitch-black-white code{background:#111;color:#fff}
+@media(prefers-reduced-motion:reduce){.track-icon--heart,.album-art--heart{animation:none}}
+
 /* First-run device setup and explicit viewport layouts */
 .device-setup-backdrop{position:fixed;inset:0;z-index:2100;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:rgba(5,4,8,.94);backdrop-filter:blur(14px)}
 .device-setup{width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;border:1px solid #663044;border-radius:18px;background:linear-gradient(145deg,#171019,#0e0d13);padding:26px;text-align:center;box-shadow:0 24px 90px #000c,0 0 38px #ff315822}

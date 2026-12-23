@@ -57,6 +57,7 @@ import trapdoor from "./trapdoor.js";
 import avobrozn from "./avobrozn.js";
 import conmic from "./conmic.js";
 import newAccounts from "./newAccounts.js";
+import jett from "./jett.js";
 
 export const profiles = [
   viewer, morning, pezpez, alex, tades, tozi, deserve, kuya, vamper, geekbar,
@@ -65,7 +66,7 @@ export const profiles = [
   pixkurin, linneyConzi, plasx, veilAndVice, anchor, hazelshoneyroom, angel,
   Spushhhh, Phantomk, donni, Porddie, kLogs, sorowanai, sunny, spider,
   hennessy, jasper, dots, proxy, bluffin, ounika, cargolenn, cloie, jayden,
-  naProfile, peach, sno, savior, trapdoor, avobrozn, conmic, ...newAccounts
+  naProfile, peach, sno, savior, trapdoor, avobrozn, conmic, jett, ...newAccounts
 ].sort((a, b) => a.displayName.localeCompare(b.displayName, undefined, { sensitivity: "base" }));
 
 export const owner = viewer;
