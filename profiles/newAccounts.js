@@ -58,11 +58,12 @@ import taskibuna from "./T-Taskibuna.js";
 import copper from "./Copper.js";
 import kenkai from "./KENKAI.js";
 
+
 export default [
   akira, anya, aoi, artem, boris, dima, eiji, haru, hikaru, ilya, issei, itsuki,
   jun, kaito, kaoru, katya, kazu, kei, kira, kyo, lena, lev, luka, maks,
   marek, mei, misha, mitya, nao, nikolai, noa, oleg, polina, rei, ren, renji,
   riku, rin, ryo, sasha, semyon, shin, shiro, sonya, sora, taki, tanya, toma,
   toru, vanya, vera, yori, yuki, yuri, zoya, flowwingdarkness, taskibuna,
-  copper, kenkai
+  copper, kenkai,
 ];

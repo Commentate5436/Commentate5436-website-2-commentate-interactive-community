@@ -127,15 +127,22 @@ document.addEventListener("click",event=>{
  if(focus){$("#comment-"+focus.dataset.focus)?.focus();return;}
 });
 
+let onlineSearchQuery="";
 function renderOnlinePeople(){
  const online=profiles.filter(p=>presenceState.get(p.id)).length;
+ const query=onlineSearchQuery.trim().toLowerCase();
+ const visibleProfiles=profiles.filter(p=>!query||[p.displayName,p.username,p.id].some(value=>String(value).toLowerCase().includes(query)));
  $("#onlineCount").textContent=online;
- $("#onlineSummary").textContent=`${online} online · ${profiles.length} accounts`;
- $("#onlineList").innerHTML=profiles.map(p=>{
+ $("#onlineSummary").textContent=query?`${online} online · ${visibleProfiles.length} match${visibleProfiles.length===1?"":"es"}`:`${online} online · ${profiles.length} accounts`;
+ $("#onlineList").innerHTML=visibleProfiles.length?visibleProfiles.map(p=>{
   const isOnline=presenceState.get(p.id);
   return `<article class="online-person${isOnline?"":" is-offline"}"><button class="online-person-main" type="button" data-profile="${esc(p.id)}"><img class="online-avatar" src="${esc(p.avatar)}" alt=""><span class="online-person-names"><b>${usernameLabel(p,p.displayName)}</b><small>@${usernameLabel(p,p.username)}</small></span><span class="online-presence"><i></i>${isOnline?"ONLINE":"OFFLINE"}</span></button></article>`;
- }).join("");
+ }).join(""):`<div class="online-empty">No people found.</div>`;
 }
+$("#onlineSearch").oninput=event=>{
+ onlineSearchQuery=event.target.value;
+ renderOnlinePeople();
+};
 function setPeoplePanelOpen(open){
  $("#onlinePanel").classList.toggle("hidden",!open);
  $("#onlinePanel").setAttribute("aria-hidden",String(!open));

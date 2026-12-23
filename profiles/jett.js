@@ -36,8 +36,8 @@ export default {
   },
   presence: "random",
   usernameEffect: {
-    enabled: online,
+    enabled: true,
     duration: 2.8,
-    colors: ["#73efff", "#101116", "#ffffff"]
+    colors: ["#ffffff", "#101116", "#ffffff"]
   }
 };

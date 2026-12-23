@@ -58,6 +58,7 @@ import trapdoor from "./profiles/trapdoor.js";
 import avobrozn from "./profiles/avobrozn.js";
 import newAccounts from "./profiles/newAccounts.js";
 import conmic from "./profiles/conmic.js";
+import jett from "./profiles/jett.js";
 
 const VERIFIED_IMAGE = "assets/verified.png";
 
@@ -65,7 +66,7 @@ import {posts as seedPosts, settings} from "./data/content.js";
 import {reactionImages} from "./reacts/reactions.js";
 import clubs from "./clubs/clubs.js";
 
-const profiles = [viewer, morning, pezpez, alex, tades, tozi, deserve, kuya, vamper, geekbar, geenaploy, onesways, noteface, lisvi, advise, grandna, xkj, lovya, noYears, velvetvenom, leinberMens, morbidia, henmaside, moon, connie, sports, flipMoo, pixkurin, linneyConzi, plasx, veilAndVice, anchor, hazelshoneyroom, angel, Spushhhh, Phantomk, donni, Porddie, kLogs, sorowanai, sunny, spider, hennessy, jasper, dots, proxy, bluffin, ounika, cargolenn, cloie, jayden, naProfile, peach, sno, savior, trapdoor, avobrozn, conmic, ...newAccounts].sort((a,b)=>a.displayName.localeCompare(b.displayName,undefined,{sensitivity:"base"}));
+const profiles = [viewer, morning, pezpez, alex, tades, tozi, deserve, kuya, vamper, geekbar, geenaploy, onesways, noteface, lisvi, advise, grandna, xkj, lovya, noYears, velvetvenom, leinberMens, morbidia, henmaside, moon, connie, sports, flipMoo, pixkurin, linneyConzi, plasx, veilAndVice, anchor, hazelshoneyroom, angel, Spushhhh, Phantomk, donni, Porddie, kLogs, sorowanai, sunny, spider, hennessy, jasper, dots, proxy, bluffin, ounika, cargolenn, cloie, jayden, naProfile, peach, sno, savior, trapdoor, avobrozn, conmic, jett, ...newAccounts].sort((a,b)=>a.displayName.localeCompare(b.displayName,undefined,{sensitivity:"base"}));
 // The music player and admin comment composer use the site owner profile.
 // viewer.js is the configured owner profile for this build.
 const owner = viewer;
@@ -149,13 +150,16 @@ const badge = p => {
  }
  return badges.length?`<span class="profile-badges">${badges.join("")}</span>`:"";
 };
+let onlineSearchQuery="";
 function renderOnlinePeople(){
  const list=$("#onlineList");
  if(!list)return;
  const onlineTotal=profiles.filter(person=>presenceState.get(person.id)).length;
+ const query=onlineSearchQuery.trim().toLowerCase();
+ const visibleProfiles=profiles.filter(person=>!query||[person.displayName,person.username,person.id].some(value=>String(value).toLowerCase().includes(query)));
  $("#onlineCount").textContent=String(onlineTotal);
- $("#onlineSummary").textContent=`${onlineTotal} online · ${profiles.length} accounts`;
- list.innerHTML=profiles.map(person=>{
+ $("#onlineSummary").textContent=query?`${onlineTotal} online · ${visibleProfiles.length} match${visibleProfiles.length===1?"":"es"}`:`${onlineTotal} online · ${profiles.length} accounts`;
+ list.innerHTML=visibleProfiles.length?visibleProfiles.map(person=>{
   const isOnline=presenceState.get(person.id)===true;
   return `<article class="online-person${isOnline?"":" is-offline"}">
    <button class="online-person-main" type="button" data-profile="${esc(person.id)}" aria-label="View ${esc(person.displayName)} profile, ${isOnline?"online":"offline"}">
@@ -165,8 +169,12 @@ function renderOnlinePeople(){
    </button>
    <div class="online-person-badges">${badge(person)}</div>
   </article>`;
- }).join("");
+ }).join(""):`<div class="online-empty">No people found.</div>`;
 }
+$("#onlineSearch").oninput=event=>{
+ onlineSearchQuery=event.target.value;
+ renderOnlinePeople();
+};
 function postAgeLabel(index){return index===0?"NEW!":"Made awhile ago."}
 function setupPostVideos(){
  $("#feed").querySelectorAll(".post-video-player").forEach(player=>{
@@ -593,7 +601,7 @@ $("#onlineMinimize").onclick=()=>{
 const peoplePanel=$("#onlinePanel"),peoplePanelHead=$("#onlinePanelHead");
 let peoplePanelDrag=null;
 peoplePanelHead.addEventListener("pointerdown",event=>{
- if(event.target.closest("button"))return;
+ if(event.target.closest("button,input"))return;
  const rect=peoplePanel.getBoundingClientRect();
  peoplePanelDrag={x:event.clientX-rect.left,y:event.clientY-rect.top};
  peoplePanelHead.setPointerCapture(event.pointerId);
