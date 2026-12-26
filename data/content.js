@@ -2,6 +2,35 @@
 // Put newest posts first. Use an image/video path inside assets/ or memes/, or leave it blank.
 export const posts = [
   {
+    id: "p-hazel-party-aftermath",
+    profileId: "hazelshoneyroom",
+    text: `Hello everyone. This isnt hazel this her spouse.
+I came on to tell you guys that whatever happened at the party last night was deeply fucked up. and im noit saying you guys im talking about the people who were and planned that set up, IF it wasn't for kuya,verti,dark,logen,lieutenant And my people risking there lifes in that stressful momment it could have gone bad in SOO many damn ways.
+hazel nearly had a heart attack from that bullshit. Dose XSSMl have no fucking care for there people?. 
+Thats all i want to say. Ihazel and i will try to reply to many of your questions in eitther in my post or discord or if you have me added then yes. but for everyone who were at my party either working for me or helped hazel im grateful to you. those who i said to come such as tozi tades and the DL I'm deeply sorry for everything.
+
+That's all im going to nap.`,
+    date: "2026-12-26T00:00:00.000Z",
+    image: "",
+    video: "",
+    likes: 0,
+    reactions: {},
+    settings: { visibleComments: 20, commentsEnabled: true, reactionsEnabled: true },
+    comments: [
+      { id: "hazel-party-c1", profileId: "kuya", text: "yeah that shit was fucked up. im so fucking glad XSSML is fucking gone after that shit you and hazel is tyyoo good for that typa shit. i hope you guys recover fr.", image: "", likes: 0, reactions: {} },
+      { id: "hazel-party-c2", profileId: "hazelshoneyroom", text: "You did nothing wrong, The people who were working for XSSML set you guys up. seriously dude. I hope you did not get stabbed", image: "", likes: 0, reactions: {} },
+      { id: "hazel-party-c3", profileId: "kuya", text: "THANKS TO UR ARMOR? Only got pricked a bit", image: "", likes: 0, reactions: {} },
+      { id: "hazel-party-c4", profileId: "tozi", text: "im so fucking sorry for you guys", image: "", likes: 0, reactions: {} },
+      { id: "hazel-party-c5", profileId: "hazelshoneyroom", text: "IM SORRY FOR YOU GUYS. YA'LL THE YOUNG ONES.", image: "", likes: 0, reactions: {} },
+      { id: "hazel-party-c6", profileId: "tozi", text: "STILL?.", image: "", likes: 0, reactions: {} },
+      { id: "hazel-party-c7", profileId: "tozi", text: "IT WAS FUCKING BAD FOR YOU AND US.", image: "", likes: 0, reactions: {} },
+      { id: "hazel-party-c8", profileId: "tades", text: "Exactly so dont push yourself out of that. that wass scary for yall too", image: "", likes: 0, reactions: {} },
+      { id: "hazel-party-c9", profileId: "hazelshoneyroom", text: "i wont but you guys stay safe please. ima lay down and keep an eye on her", image: "", likes: 0, reactions: {} },
+      { id: "hazel-party-c10", profileId: "tozi", text: "mhm you get soime sleep in girl", image: "", likes: 0, reactions: {} },
+      { id: "hazel-party-c11", profileId: "kuya", text: "goodnight", image: "", likes: 0, reactions: {} }
+    ]
+  },
+  {
     id: "p-k-logs-new-years-war",
     profileId: "k-logs",
     text: `IGHT. WE GIVEN THEM OUT.
@@ -41,65 +70,6 @@ Thank ya'll all for joining this side and happy new years and XMAS to you all fr
     comments: [
       { id: "klogs-war-c1", profileId: "kuya", text: "welp rip to XSSML", image: "", likes: 0, reactions: {} },
       { id: "klogs-war-c2", profileId: "k-logs", text: "Yep it gotta stop somehow", image: "", likes: 0, reactions: {} }
-    ]
-  },
-  {
-    id: "p-new-years-awards",
-    profileId: "viewer",
-    text: `🎉 The New Year's Awards are back! 🎉
-
-After so many years, we're thrilled to bring back this classic tradition! This year, we're celebrating the people who make this community what it is by handing out special trophies based on how long you've been with us.
-
-Just to be clear: these trophies aren't just for show - they are prestigious badges of honor, and each one is super valuable. Thank you for sticking with us through the years. We can't wait to celebrate you!`,
-    date: "2026-12-15T18:00:00.000Z",
-    image: "",
-    video: "",
-    likes: 90000,
-    reactions: {
-      "No copy.gif": 48600,
-      "ASSHOLE.webp": 32100,
-      "wowwiieee.webp": 27400,
-      "Nod.gif": 18900,
-      "🥂": 15500
-    },
-    settings: { visibleComments: 38, commentsEnabled: true, reactionsEnabled: true },
-    comments: [
-      { id: "nyawards-c2", profileId: "morning", text: "attend", image: "", likes: 3700, reactions: {} },
-      { id: "nyawards-c3", profileId: "pezpez", text: "attend", image: "", likes: 3600, reactions: {} },
-      { id: "nyawards-c4", profileId: "tades", text: "attend", image: "", likes: 3500, reactions: { "No copy.gif": 350 } },
-      { id: "nyawards-c5", profileId: "tozi", text: "attend", image: "", likes: 3400, reactions: {} },
-      { id: "nyawards-c6", profileId: "deserve", text: "attend", image: "", likes: 3300, reactions: { "ASSHOLE.webp": 300 } },
-      { id: "nyawards-c7", profileId: "kuya", text: "attend", image: "", likes: 3200, reactions: { "Nod.gif": 380 } },
-      { id: "nyawards-c8", profileId: "vamper", text: "attend", image: "", likes: 3100, reactions: {} },
-      { id: "nyawards-c9", profileId: "geekbar", text: "attend", image: "", likes: 3000, reactions: { "wowwiieee.webp": 310 } },
-      { id: "nyawards-c10", profileId: "geenaploy", text: "attend", image: "", likes: 2900, reactions: {} },
-      { id: "nyawards-c11", profileId: "onesways", text: "attend", image: "", likes: 2800, reactions: {} },
-      { id: "nyawards-c12", profileId: "noteface", text: "attend", image: "", likes: 2700, reactions: { "No copy.gif": 290 } },
-      { id: "nyawards-c13", profileId: "lisvi", text: "attend", image: "", likes: 2600, reactions: {} },
-      { id: "nyawards-c14", profileId: "advise", text: "attend", image: "", likes: 2500, reactions: {} },
-      { id: "nyawards-c15", profileId: "grandna", text: "attend", image: "", likes: 2400, reactions: { "ASSHOLE.webp": 270 } },
-      { id: "nyawards-c16", profileId: "xkj", text: "attend", image: "", likes: 2300, reactions: {} },
-      { id: "nyawards-c17", profileId: "lovya", text: "attend", image: "", likes: 2200, reactions: { "wowwiieee.webp": 260 } },
-      { id: "nyawards-c18", profileId: "no-years", text: "attend", image: "", likes: 2100, reactions: {} },
-      { id: "nyawards-c19", profileId: "sorowanai", text: "attend", image: "", likes: 2000, reactions: { "Nod.gif": 240 } },
-      { id: "nyawards-c21", profileId: "leinber-mens", text: "attend", image: "", likes: 1800, reactions: {} },
-      { id: "nyawards-c22", profileId: "morbidia", text: "attend", image: "", likes: 1700, reactions: {} },
-      { id: "nyawards-c23", profileId: "henmaside", text: "attend", image: "", likes: 1600, reactions: {} },
-      { id: "nyawards-c24", profileId: "moon", text: "attend", image: "", likes: 1500, reactions: { "No copy.gif": 220 } },
-      { id: "nyawards-c25", profileId: "connie", text: "attend", image: "", likes: 1400, reactions: {} },
-      { id: "nyawards-c26", profileId: "sports", text: "attend", image: "", likes: 1300, reactions: {} },
-      { id: "nyawards-c27", profileId: "flipmoo", text: "attend", image: "", likes: 1200, reactions: { "wowwiieee.webp": 200 } },
-      { id: "nyawards-c28", profileId: "pixkurin", text: "attend", image: "", likes: 1100, reactions: {} },
-      { id: "nyawards-c29", profileId: "linneyconzi", text: "attend", image: "", likes: 1000, reactions: {} },
-      { id: "nyawards-c30", profileId: "plasx", text: "attend", image: "", likes: 950, reactions: {} },
-      { id: "nyawards-c31", profileId: "veil-and-vice", text: "attend", image: "", likes: 900, reactions: {} },
-      { id: "nyawards-c32", profileId: "anchor", text: "attend", image: "", likes: 850, reactions: {} },
-      { id: "nyawards-c33", profileId: "hazelshoneyroom", text: "attend", image: "", likes: 800, reactions: {} },
-      { id: "nyawards-c34", profileId: "angel", text: "attend", image: "", likes: 750, reactions: {} },
-      { id: "nyawards-c35", profileId: "Spushhhh", text: "attend", image: "", likes: 700, reactions: {} },
-      { id: "nyawards-c36", profileId: "Phantomk", text: "attend", image: "", likes: 650, reactions: {} },
-      { id: "nyawards-c37", profileId: "donni", text: "attend", image: "", likes: 600, reactions: {} },
-      { id: "nyawards-c38", profileId: "Porddie", text: "attend", image: "", likes: 550, reactions: {} }
     ]
   },
   {
